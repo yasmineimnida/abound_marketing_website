@@ -125,16 +125,8 @@ export default function FeatureShowcase() {
       id="features"
       ref={sectionRef}
       aria-labelledby="features-heading"
-      className="relative overflow-hidden bg-gradient-to-br from-white via-brand-50/40 to-gold-100/35 py-20 sm:py-24"
+      className="relative overflow-hidden bg-sage py-20 sm:py-28"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-16 h-96 w-96 rounded-full bg-brand-200/55 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-12 h-80 w-80 rounded-full bg-gold-200/50 blur-3xl"
-      />
       <div className="container-page relative">
         <Reveal>
           <SectionHeading
@@ -142,10 +134,10 @@ export default function FeatureShowcase() {
             eyebrow="Platform"
             title={
               <>
-                One platform for the office, the field, and <span className="text-gradient-emerald">the close-out</span>
+                One powerful app backed by an <span className="text-gradient-emerald">intelligent platform.</span>
               </>
             }
-            description="Explore the four core workspaces your teams use every day. Switch views or click any screen to inspect full-size."
+            description="Explore the four core workspaces connecting your office managers and field crews. Click any screen to inspect full-size."
           />
         </Reveal>
 
@@ -153,7 +145,7 @@ export default function FeatureShowcase() {
           role="tablist"
           aria-label="Platform features"
           onKeyDown={onKeyDown}
-          className="glass-light mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-1.5 rounded-2xl border border-brand-200/70 p-1.5 lg:grid-cols-4"
+          className="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm lg:grid-cols-4"
         >
           {TABS.map((t, i) => {
             const Icon = t.icon;
@@ -173,13 +165,13 @@ export default function FeatureShowcase() {
                 onClick={() => setActive(i)}
                 className={`flex items-center gap-2.5 rounded-xl px-3 py-3 text-left text-[13px] font-semibold leading-snug transition-all duration-200 sm:text-sm ${
                   selected
-                    ? 'bg-gradient-to-r from-brand-500 to-brand-600 text-white shadow-lg shadow-brand-500/30'
-                    : 'text-slate-600 hover:bg-brand-50/80 hover:text-brand-700'
+                    ? 'bg-midnight text-white shadow-lg shadow-midnight/20'
+                    : 'text-slate-600 hover:bg-brand-50 hover:text-brand-700'
                 }`}
               >
                 <span
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
-                    selected ? 'bg-white/20 text-gold-300 ring-1 ring-white/25' : 'bg-brand-50 text-brand-600 ring-1 ring-brand-100'
+                    selected ? 'bg-brand-400 text-midnight' : 'bg-brand-50 text-brand-600'
                   }`}
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />

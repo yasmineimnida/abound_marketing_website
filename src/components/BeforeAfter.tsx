@@ -2,7 +2,7 @@ import { CircleCheck, CircleX } from 'lucide-react';
 import SectionHeading from './ui/SectionHeading';
 import TiltCard from './ui/TiltCard';
 import Reveal from './ui/Reveal';
-import { BRAND } from '../config/site';
+import SignalWaves from './ui/SignalWaves';
 
 const rows = [
   {
@@ -29,20 +29,7 @@ const rows = [
 
 export default function BeforeAfter() {
   return (
-    <section
-      aria-labelledby="switch-heading"
-      className="relative isolate overflow-hidden bg-gradient-to-b from-white via-brand-50/75 to-white py-20 sm:py-24"
-    >
-      {/* Vibrant emerald & golden ambient light blooms behind frosted glass */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-16 -z-10 h-80 w-80 rounded-full bg-brand-200/50 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-12 -z-10 h-80 w-80 rounded-full bg-gold-200/55 blur-3xl"
-      />
-
+    <section aria-labelledby="switch-heading" className="relative bg-white py-20 sm:py-28">
       <div className="container-page">
         <Reveal>
           <SectionHeading
@@ -50,25 +37,25 @@ export default function BeforeAfter() {
             eyebrow="Why Teams Switch to Abarca"
             title={
               <>
-                From scattered photos to a <span className="text-gradient-emerald">unified field-to-PDF workflow</span>
+                Deliver quality outcomes the first time, <span className="text-gradient-emerald">every time.</span>
               </>
             }
-            description="Close-out shouldn’t be the slowest part of a telecom build. Abarca replaces the manual hand-offs between field and office."
+            description="Turbocharge Close-Out Package production, eliminate costly return visits to job sites, and get invoices out sooner."
           />
         </Reveal>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          {/* Before — crisp frosted glass with rose contrast */}
+          {/* Before — crisp pure white card */}
           <Reveal delay={80}>
-            <TiltCard maxTilt={5} lift={8} glare="light" className="glass-light h-full rounded-2xl border-slate-200/80 p-6 sm:p-8">
-              <div className="flex items-center gap-3 border-b border-slate-200/70 pb-4">
+            <TiltCard maxTilt={4.5} lift={8} glare="light" className="h-full rounded-2xl border border-slate-200 bg-slate-50/75 p-7 sm:p-9">
+              <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
                 <span className="h-2.5 w-2.5 rounded-full bg-rose-500" aria-hidden="true" />
-                <h3 className="text-lg font-semibold text-slate-900">Legacy manual workflow</h3>
+                <h3 className="text-lg font-bold text-slate-900">Legacy manual workflow</h3>
               </div>
               <ul className="mt-6 space-y-4">
                 {rows.map((r) => (
                   <li key={r.before} className="flex gap-3">
-                    <CircleX className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" aria-hidden="true" />
+                    <CircleX className="mt-0.5 h-5 w-5 shrink-0 text-rose-500" aria-hidden="true" />
                     <span className="text-sm leading-relaxed text-slate-600 sm:text-[15px]">{r.before}</span>
                   </li>
                 ))}
@@ -76,34 +63,24 @@ export default function BeforeAfter() {
             </TiltCard>
           </Reveal>
 
-          {/* After — vibrant glowing emerald + golden-hour tower 3D glass card */}
+          {/* After — Pathwave midnight-emerald card with signal waves & electric emerald/gold pop */}
           <Reveal delay={160}>
             <TiltCard
-              maxTilt={5}
+              maxTilt={4.5}
               lift={12}
               glare="dark"
-              className="relative isolate h-full overflow-hidden rounded-2xl border border-brand-400/50 bg-brand-600 p-6 text-white shadow-[0_24px_55px_-16px_rgba(0,166,81,0.45)] sm:p-8"
+              className="relative isolate h-full overflow-hidden rounded-2xl border border-brand-400/40 bg-midnight p-7 text-white shadow-[0_28px_60px_-18px_rgba(0,208,104,0.3)] sm:p-9"
             >
-              <img
-                src={BRAND.backgrounds.heroTower}
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-50 select-none"
-                loading="lazy"
-              />
-              <div
-                className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-brand-600/85 via-brand-700/72 to-brand-900/82 backdrop-blur-[2px]"
-                aria-hidden="true"
-              />
-              <div className="flex items-center gap-3 border-b border-white/20 pb-4">
-                <span className="h-2.5 w-2.5 rounded-full bg-gold-400 shadow-[0_0_12px_#f5c451]" aria-hidden="true" />
-                <h3 className="text-lg font-semibold text-white">With Abarca</h3>
+              <SignalWaves className="absolute inset-x-0 bottom-0 -z-10 h-44 w-full opacity-55" flip />
+              <div className="flex items-center gap-3 border-b border-white/15 pb-4">
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-400 shadow-[0_0_12px_#00d068]" aria-hidden="true" />
+                <h3 className="text-lg font-bold text-white">With Abarca</h3>
               </div>
               <ul className="mt-6 space-y-4">
                 {rows.map((r) => (
                   <li key={r.after} className="flex gap-3">
-                    <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold-300" aria-hidden="true" />
-                    <span className="text-sm leading-relaxed text-white/95 sm:text-[15px]">{r.after}</span>
+                    <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-400" aria-hidden="true" />
+                    <span className="text-sm leading-relaxed text-slate-200 sm:text-[15px]">{r.after}</span>
                   </li>
                 ))}
               </ul>

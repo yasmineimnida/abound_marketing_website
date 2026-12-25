@@ -1,6 +1,7 @@
 import { Cloud, Database, KeyRound, ShieldCheck, WifiOff, type LucideIcon } from 'lucide-react';
 import TiltCard from './ui/TiltCard';
 import Reveal from './ui/Reveal';
+import SignalWaves from './ui/SignalWaves';
 import { BRAND } from '../config/site';
 
 const items: { icon: LucideIcon; title: string; body: string }[] = [
@@ -13,36 +14,33 @@ const items: { icon: LucideIcon; title: string; body: string }[] = [
 
 export default function SecurityStrip() {
   return (
-    <section aria-labelledby="security-heading" className="relative isolate overflow-hidden bg-brand-800 py-20 sm:py-24">
+    <section aria-labelledby="security-heading" className="relative isolate overflow-hidden bg-midnight py-20 sm:py-28">
       <img
         src={BRAND.backgrounds.infraTower}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-left select-none"
+        className="pointer-events-none absolute inset-0 -z-30 h-full w-full object-cover object-left opacity-40 select-none"
         loading="lazy"
       />
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-brand-900/72 via-brand-700/56 to-brand-900/76"
+        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-r from-midnight/90 via-midnight/75 to-midnight/92"
         aria-hidden="true"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-0 -z-10 h-80 w-80 rounded-full bg-brand-400/25 blur-3xl"
-      />
+      <SignalWaves className="absolute inset-x-0 bottom-0 -z-10 h-52 w-full opacity-75" />
 
       <div className="container-page relative">
         <Reveal>
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-xl">
-              <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-300">
+              <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] text-brand-400">
                 <span className="h-0.5 w-6 rounded-full bg-gradient-to-r from-brand-400 to-gold-400" aria-hidden="true" />
                 Security &amp; Cloud Reliability
               </p>
-              <h2 id="security-heading" className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                Enterprise-grade foundations <span className="text-gradient-gold">for field data</span>
+              <h2 id="security-heading" className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                Enterprise-grade foundations <span className="text-gradient-vibrant">for field data.</span>
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-white/85">
+            <p className="max-w-md text-sm leading-relaxed text-slate-300">
               Built so the office and field always see the same, permissioned data—whether crews are online or not.
             </p>
           </div>
@@ -56,16 +54,16 @@ export default function SecurityStrip() {
                   maxTilt={7}
                   lift={10}
                   glare="dark"
-                  className="glass-dark h-full rounded-2xl p-5 hover:border-gold-300/60"
+                  className="glass-dark h-full rounded-2xl p-5 hover:border-brand-400/60"
                 >
                   <span
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400/30 to-gold-400/25 ring-1 ring-gold-300/40"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400 to-brand-500 text-midnight shadow-md shadow-brand-400/30"
                     style={{ transform: 'translateZ(18px)' }}
                   >
-                    <Icon className="h-5 w-5 text-gold-300" aria-hidden="true" />
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 text-sm font-semibold text-white">{title}</h3>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-brand-50/90">{body}</p>
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-slate-300">{body}</p>
                 </TiltCard>
               </Reveal>
             </li>

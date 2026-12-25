@@ -1,88 +1,70 @@
-import { ArrowRight, CloudUpload, MonitorSmartphone, ShieldCheck } from 'lucide-react';
+import { ArrowRight, PlayCircle } from 'lucide-react';
 import HeroStage3D from './ui/HeroStage3D';
+import SignalWaves from './ui/SignalWaves';
 import { BRAND } from '../config/site';
-
-const capabilities = [
-  { icon: MonitorSmartphone, label: 'Web dashboard & Android crew app' },
-  { icon: CloudUpload, label: 'Offline-resilient field uploads' },
-  { icon: ShieldCheck, label: 'Role-based access control' },
-];
 
 export default function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-brand-800">
-      {/* Vibrant golden-hour 5G tower photographic backdrop in full color */}
+    <section id="top" aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-midnight">
+      {/* Subtle sunlit 5G tower atmosphere behind the midnight canvas */}
       <img
         src={BRAND.backgrounds.heroTower}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 h-full w-full scale-[1.02] object-cover object-right select-none"
+        className="pointer-events-none absolute inset-0 -z-30 h-full w-full object-cover object-right opacity-35 select-none"
         fetchPriority="high"
       />
-      {/* Directional emerald-teal clarity scrim — keeps text razor-sharp while letting sunlight & tower glow */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-brand-900/82 via-brand-800/52 to-brand-700/18"
+        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-r from-midnight via-midnight/90 to-midnight/55"
         aria-hidden="true"
       />
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-brand-900/75 via-transparent to-brand-900/25"
-        aria-hidden="true"
-      />
-      {/* Subtle radiant emerald highlight bloom */}
+      {/* Vibrant emerald radial glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-12 -z-10 h-96 w-96 rounded-full bg-brand-500/25 blur-3xl"
+        className="pointer-events-none absolute -left-32 top-0 -z-20 h-[28rem] w-[28rem] rounded-full bg-brand-400/20 blur-3xl"
       />
+      {/* Pathwave-style sweeping 3D contour signal waves */}
+      <SignalWaves className="absolute inset-x-0 bottom-0 -z-10 h-64 w-full opacity-90 sm:h-80" />
 
-      <div className="container-page grid items-center gap-12 pb-20 pt-14 sm:pt-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 lg:pb-24 lg:pt-24">
+      <div className="container-page grid items-center gap-12 pb-20 pt-12 sm:pt-16 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 lg:pb-28 lg:pt-20">
         <div className="max-w-xl animate-fade-in">
-          <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-300">
+          <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] text-brand-400">
             <span className="h-0.5 w-6 rounded-full bg-gradient-to-r from-brand-400 to-gold-400" aria-hidden="true" />
-            Telecom Field Operations &amp; Close-Out Platform
+            Telecom Field Operations &amp; Close-Out
           </p>
 
           <h1
             id="hero-heading"
-            className="mt-5 text-4xl font-semibold leading-[1.08] tracking-tight text-white text-balance drop-shadow-xs sm:text-5xl lg:text-[3.35rem]"
+            className="mt-5 text-4xl font-bold leading-[1.06] tracking-tight text-white text-balance sm:text-5xl lg:text-[3.5rem]"
           >
-            Stop building close-out packages by hand.{' '}
-            <span className="text-gradient-gold">Connect every crew to the office.</span>
+            Power field operations to{' '}
+            <span className="text-gradient-vibrant">save time and close out faster.</span>
           </h1>
 
-          <p className="mt-6 text-base leading-relaxed text-white/90 sm:text-lg">
-            Abarca connects office managers and on-site crews in real time—from NTP and site surveys through installation,
-            structured photo capture, one-click client-ready Close-Out PDFs, and invoicing.
+          <p className="mt-6 text-base leading-relaxed text-slate-300 sm:text-lg">
+            Abarca is a purpose-built web and Android platform that connects telecom crews to the office in real time—from
+            NTP and site surveys to automated Close-Out Package PDFs and invoicing.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-9 flex flex-col gap-3.5 sm:flex-row">
             <a
               href="#demo"
-              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 px-6 py-3.5 text-sm font-semibold text-brand-900 shadow-[0_14px_34px_-8px_rgba(245,196,81,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
+              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-brand-400 to-brand-500 px-7 py-4 text-xs font-bold uppercase tracking-[0.1em] text-midnight shadow-[0_14px_36px_-8px_rgba(0,208,104,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110"
             >
-              Book a Live Demo
+              Schedule a Demo
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </a>
             <a
               href="#features"
-              className="glass-dark inline-flex items-center justify-center rounded-xl px-6 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-300/60"
+              className="glass-dark inline-flex items-center justify-center gap-2 rounded-lg px-6 py-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-400/60"
             >
-              Explore the Platform
+              <PlayCircle className="h-4 w-4 text-brand-400" aria-hidden="true" />
+              See How It Works
             </a>
           </div>
-
-          <ul className="glass-dark mt-10 grid gap-3 rounded-2xl p-4 text-sm text-white sm:grid-cols-3 sm:gap-4">
-            {capabilities.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-start gap-2.5">
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-brand-400/20 text-gold-300 ring-1 ring-gold-300/30">
-                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-                <span className="text-xs leading-snug text-brand-50">{label}</span>
-              </li>
-            ))}
-          </ul>
         </div>
 
-        {/* Interactive 3D multi-plane product showcase */}
+        {/* Pathwave-style 3 staggered 3D portrait cards */}
         <HeroStage3D />
       </div>
     </section>

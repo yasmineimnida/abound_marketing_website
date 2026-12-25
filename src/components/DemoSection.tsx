@@ -1,6 +1,7 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { CircleAlert, CircleCheck, Loader2, Mail, MapPin, Phone } from 'lucide-react';
 import Reveal from './ui/Reveal';
+import SignalWaves from './ui/SignalWaves';
 import { BRAND, SITE, isPlaceholder } from '../config/site';
 
 const ROLES = [
@@ -133,30 +134,31 @@ export default function DemoSection() {
   });
 
   return (
-    <section id="demo" aria-labelledby="demo-heading" className="relative isolate overflow-hidden bg-brand-900 py-20 sm:py-24">
+    <section id="demo" aria-labelledby="demo-heading" className="relative isolate overflow-hidden bg-midnight py-20 sm:py-28">
       <img
         src={BRAND.backgrounds.heroTower}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-right select-none"
+        className="pointer-events-none absolute inset-0 -z-30 h-full w-full object-cover object-right opacity-35 select-none"
         loading="lazy"
       />
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-brand-900/82 via-brand-800/58 to-brand-700/40"
+        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-r from-midnight/94 via-midnight/80 to-midnight/65"
         aria-hidden="true"
       />
+      <SignalWaves className="absolute inset-x-0 bottom-0 -z-10 h-60 w-full opacity-80" flip />
       <div className="container-page relative grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         {/* Left: value + contact */}
         <Reveal className="text-white">
-          <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-300">
+          <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] text-brand-400">
             <span className="h-0.5 w-6 rounded-full bg-gradient-to-r from-brand-400 to-gold-400" aria-hidden="true" />
-            Book a Demo
+            Schedule a Demo
           </p>
-          <h2 id="demo-heading" className="mt-3 text-3xl font-semibold tracking-tight text-white text-balance sm:text-4xl">
-            See your close-out workflow <span className="text-gradient-gold">running in Abarca</span>
+          <h2 id="demo-heading" className="mt-3 text-3xl font-bold tracking-tight text-white text-balance sm:text-4xl">
+            Start your Abarca journey <span className="text-gradient-vibrant">now.</span>
           </h2>
-          <p className="mt-4 leading-relaxed text-brand-100">
-            Tell us a little about your team and we’ll set up a live walkthrough focused on the sites, crews, and deliverables you manage today.
+          <p className="mt-4 leading-relaxed text-slate-300">
+            Deliver quality close-outs. Eliminate return site visits. Get invoices out sooner. Tell us about your team for a tailored live walkthrough.
           </p>
           <ul className="mt-8 space-y-3.5">
             {VALUE_POINTS.map((v) => (
@@ -283,10 +285,10 @@ export default function DemoSection() {
               <button
                 type="submit"
                 disabled={status === 'submitting'}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/30 transition-all hover:-translate-y-0.5 hover:from-brand-400 hover:to-brand-600 disabled:cursor-wait disabled:opacity-80"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-brand-400 to-brand-500 px-6 py-4 text-xs font-bold uppercase tracking-[0.1em] text-midnight shadow-[0_14px_34px_-8px_rgba(0,208,104,0.55)] transition-all hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-wait disabled:opacity-80"
               >
                 {status === 'submitting' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                {status === 'submitting' ? 'Sending…' : 'Book My Demo'}
+                {status === 'submitting' ? 'Sending…' : 'Schedule My Demo'}
               </button>
               <p className="mt-3 text-center text-xs text-slate-500">
                 We’ll only use your details to arrange your demo. See our{' '}

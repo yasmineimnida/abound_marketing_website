@@ -5,6 +5,7 @@ import PhotoTile, { type SceneKind } from './ui/PhotoTile';
 import ScreenshotLightbox from './ui/ScreenshotLightbox';
 import TiltCard from './ui/TiltCard';
 import Reveal from './ui/Reveal';
+import SignalWaves from './ui/SignalWaves';
 import { BRAND } from '../config/site';
 
 const PRESETS = [
@@ -98,18 +99,19 @@ export default function InteractivePdfPreview() {
     setHistory((h) => [`${scopeLabel} · ${cols}×${rows} · ${framing === 'fit' ? 'Fit' : 'Fill'} · ${pages} pg`, ...h].slice(0, 3));
 
   return (
-    <section id="closeout-pdf" aria-labelledby="pdf-heading" className="relative isolate overflow-hidden bg-brand-800 py-20 sm:py-24">
+    <section id="closeout-pdf" aria-labelledby="pdf-heading" className="relative isolate overflow-hidden bg-midnight py-20 sm:py-28">
       <img
         src={BRAND.backgrounds.heroTower}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center select-none"
+        className="pointer-events-none absolute inset-0 -z-30 h-full w-full object-cover object-center opacity-35 select-none"
         loading="lazy"
       />
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-brand-900/80 via-brand-700/62 to-brand-900/76"
+        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-br from-midnight/92 via-midnight/78 to-brand-900/72"
         aria-hidden="true"
       />
+      <SignalWaves className="absolute inset-x-0 bottom-0 -z-10 h-56 w-full opacity-75" flip />
       <div className="container-page relative">
         <Reveal>
           <SectionHeading
@@ -118,7 +120,7 @@ export default function InteractivePdfPreview() {
             eyebrow="Automated Close-Out PDF Engine"
             title={
               <>
-                Client-ready COP PDFs, <span className="text-gradient-gold">laid out your way</span>
+                Client-ready COP PDFs, <span className="text-gradient-vibrant">laid out your way.</span>
               </>
             }
             description="Pick a photo grid, choose All Days or a Specific Day, and watch the page reorganize live. Preview the full document in-browser before exporting."
@@ -128,7 +130,7 @@ export default function InteractivePdfPreview() {
         <div className="mt-14 grid items-start gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
           {/* Controls */}
           <Reveal delay={80}>
-            <div className="space-y-6 rounded-2xl border border-white/60 bg-white/92 p-5 shadow-2xl shadow-black/25 backdrop-blur-xl sm:p-7">
+            <div className="space-y-6 rounded-2xl border border-white/15 bg-white p-5 shadow-2xl shadow-black/40 sm:p-7">
             <div>
               <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-900">
                 <LayoutGrid className="h-4 w-4 text-brand-600" aria-hidden="true" /> Photo grid (Columns × Rows)

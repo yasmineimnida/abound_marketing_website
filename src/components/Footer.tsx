@@ -39,7 +39,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative isolate overflow-hidden border-t border-white/10 bg-brand-900 text-brand-100">
+    <footer className="relative isolate overflow-hidden border-t border-white/10 bg-[#030f0a] text-slate-300">
       <img
         src={BRAND.backgrounds.infraTower}
         alt=""
@@ -48,7 +48,7 @@ export default function Footer() {
         loading="lazy"
       />
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-brand-900/90 via-brand-900/95 to-brand-900"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#030f0a]/92 via-[#030f0a]/96 to-[#030f0a]"
         aria-hidden="true"
       />
       <div className="container-page relative py-16">
