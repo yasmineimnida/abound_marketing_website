@@ -24,10 +24,15 @@ export default function SectionHeading({
     <div className={`max-w-3xl ${centered ? 'mx-auto text-center' : ''}`}>
       <p
         className={`inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] ${
-          dark ? 'text-gold-400' : 'text-brand-600'
+          dark ? 'text-gold-300' : 'text-brand-600'
         }`}
       >
-        <span className={`h-px w-5 ${dark ? 'bg-gold-400' : 'bg-brand-600'}`} aria-hidden="true" />
+        <span
+          className={`h-0.5 w-6 rounded-full ${
+            dark ? 'bg-gradient-to-r from-brand-400 to-gold-400' : 'bg-gradient-to-r from-brand-500 to-gold-400'
+          }`}
+          aria-hidden="true"
+        />
         {eyebrow}
       </p>
       <h2
@@ -37,7 +42,7 @@ export default function SectionHeading({
         {title}
       </h2>
       {description && (
-        <p className={`mt-4 text-base leading-relaxed sm:text-lg ${dark ? 'text-brand-100' : 'text-slate-600'}`}>
+        <p className={`mt-4 text-base leading-relaxed sm:text-lg ${dark ? 'text-white/85' : 'text-slate-600'}`}>
           {description}
         </p>
       )}

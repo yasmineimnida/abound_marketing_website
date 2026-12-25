@@ -3,7 +3,15 @@ import SectionHeading from './ui/SectionHeading';
 import TiltCard from './ui/TiltCard';
 import Reveal from './ui/Reveal';
 
-const steps: { n: string; icon: LucideIcon; title: string; body: string; points: string[] }[] = [
+const steps: {
+  n: string;
+  icon: LucideIcon;
+  title: string;
+  body: string;
+  points: string[];
+  accent: string;
+  iconBg: string;
+}[] = [
   {
     n: 'Step 1',
     icon: Settings2,
@@ -14,6 +22,8 @@ const steps: { n: string; icon: LucideIcon; title: string; body: string; points:
       'Drag-and-drop the Close-Out folder tree & requirements',
       'Assign crews on the calendar with automated emails',
     ],
+    accent: 'from-brand-400 to-brand-600',
+    iconBg: 'bg-gradient-to-br from-brand-400 to-brand-600 text-white shadow-brand-500/35',
   },
   {
     n: 'Step 2',
@@ -25,6 +35,8 @@ const steps: { n: string; icon: LucideIcon; title: string; body: string; points:
       'Scan equipment serials and log crew notes',
       'Clear the Pre-Departure Check before leaving',
     ],
+    accent: 'from-brand-500 to-teal-500',
+    iconBg: 'bg-gradient-to-br from-brand-500 to-teal-600 text-white shadow-teal-500/35',
   },
   {
     n: 'Step 3',
@@ -36,6 +48,8 @@ const steps: { n: string; icon: LucideIcon; title: string; body: string; points:
       'Export by Specific Day or the full project',
       'Generate client and subcontractor invoices',
     ],
+    accent: 'from-gold-300 to-gold-500',
+    iconBg: 'bg-gradient-to-br from-gold-300 to-gold-500 text-brand-900 shadow-gold-400/40',
   },
 ];
 
@@ -44,34 +58,39 @@ export default function HowItWorks() {
     <section id="how-it-works" aria-labelledby="how-heading" className="relative overflow-hidden bg-white py-20 sm:py-24">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-80 w-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-50/80 blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-[44rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-brand-100/70 via-gold-100/60 to-brand-100/70 blur-3xl"
       />
       <div className="container-page relative">
         <Reveal>
           <SectionHeading
             id="how-heading"
             eyebrow="How It Works"
-            title="From field to client in three steps"
+            title={
+              <>
+                From field to client in <span className="text-gradient-emerald">three steps</span>
+              </>
+            }
             description="Abarca keeps one continuous record per site—so nothing gets re-typed, re-sent, or re-shot."
           />
         </Reveal>
 
         <ol className="relative mt-14 grid gap-6 lg:grid-cols-3 lg:gap-8">
           <div
-            className="absolute left-[16%] right-[16%] top-9 hidden h-px bg-gradient-to-r from-brand-200 via-gold-400/70 to-brand-200 lg:block"
+            className="absolute left-[14%] right-[14%] top-11 hidden h-0.5 bg-gradient-to-r from-brand-400 via-teal-400 to-gold-400 lg:block"
             aria-hidden="true"
           />
-          {steps.map(({ n, icon: Icon, title, body, points }, idx) => (
+          {steps.map(({ n, icon: Icon, title, body, points, accent, iconBg }, idx) => (
             <li key={n} className="relative">
               <Reveal delay={idx * 90} className="h-full">
                 <TiltCard
                   maxTilt={6}
                   lift={10}
                   glare="light"
-                  className="glass-light h-full rounded-2xl border border-slate-200/80 p-6 sm:p-7"
+                  className="glass-light h-full overflow-hidden rounded-2xl border border-brand-100/90 p-6 sm:p-7"
                 >
-                  <div className="flex items-center gap-4" style={{ transform: 'translateZ(18px)' }}>
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-lg shadow-brand-700/25">
+                  <span className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${accent}`} aria-hidden="true" />
+                  <div className="flex items-center gap-4 pt-1" style={{ transform: 'translateZ(20px)' }}>
+                    <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl shadow-lg ${iconBg}`}>
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </span>
                     <div>
@@ -83,7 +102,7 @@ export default function HowItWorks() {
                   <ul className="mt-4 space-y-2.5 border-t border-slate-200/60 pt-4">
                     {points.map((p) => (
                       <li key={p} className="flex gap-2.5 text-sm text-slate-700">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600" aria-hidden="true" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true" />
                         {p}
                       </li>
                     ))}

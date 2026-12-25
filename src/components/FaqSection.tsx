@@ -71,13 +71,18 @@ export default function FaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-[15px] font-medium text-slate-900 hover:text-brand-700 sm:px-6"
+                    className={`flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-[15px] font-medium transition-colors sm:px-6 ${
+                      isOpen ? 'bg-brand-50/60 text-brand-700' : 'text-slate-900 hover:bg-brand-50/30 hover:text-brand-700'
+                    }`}
                   >
                     {f.q}
-                    <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 ${isOpen ? 'rotate-180 text-brand-600' : ''}`}
-                      aria-hidden="true"
-                    />
+                    <span
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-all duration-200 ${
+                        isOpen ? 'rotate-180 bg-brand-500 text-white shadow-sm' : 'bg-brand-50 text-brand-600'
+                      }`}
+                    >
+                      <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                    </span>
                   </button>
                 </h3>
                 <div

@@ -98,29 +98,37 @@ export default function InteractivePdfPreview() {
     setHistory((h) => [`${scopeLabel} · ${cols}×${rows} · ${framing === 'fit' ? 'Fit' : 'Fill'} · ${pages} pg`, ...h].slice(0, 3));
 
   return (
-    <section id="closeout-pdf" aria-labelledby="pdf-heading" className="relative isolate overflow-hidden bg-brand-50 py-20 sm:py-24">
+    <section id="closeout-pdf" aria-labelledby="pdf-heading" className="relative isolate overflow-hidden bg-brand-800 py-20 sm:py-24">
       <img
         src={BRAND.backgrounds.heroTower}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-[0.13] grayscale select-none"
+        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center select-none"
         loading="lazy"
       />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-brand-50/88 via-brand-50/55 to-brand-50/95" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-brand-900/80 via-brand-700/62 to-brand-900/76"
+        aria-hidden="true"
+      />
       <div className="container-page relative">
         <Reveal>
           <SectionHeading
             id="pdf-heading"
+            tone="dark"
             eyebrow="Automated Close-Out PDF Engine"
-            title="Client-ready COP PDFs, laid out exactly how your client wants them"
-            description="Pick a photo grid, choose All Days or a Specific Day, and watch the page reorganize. Preview the full document in-browser before exporting."
+            title={
+              <>
+                Client-ready COP PDFs, <span className="text-gradient-gold">laid out your way</span>
+              </>
+            }
+            description="Pick a photo grid, choose All Days or a Specific Day, and watch the page reorganize live. Preview the full document in-browser before exporting."
           />
         </Reveal>
 
         <div className="mt-14 grid items-start gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
           {/* Controls */}
           <Reveal delay={80}>
-            <div className="glass-light space-y-6 rounded-2xl p-5 sm:p-7">
+            <div className="space-y-6 rounded-2xl border border-white/60 bg-white/92 p-5 shadow-2xl shadow-black/25 backdrop-blur-xl sm:p-7">
             <div>
               <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-900">
                 <LayoutGrid className="h-4 w-4 text-brand-600" aria-hidden="true" /> Photo grid (Columns × Rows)
@@ -199,14 +207,14 @@ export default function InteractivePdfPreview() {
               <button
                 type="button"
                 onClick={exportDemo}
-                className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand-500/30 transition-all hover:-translate-y-0.5 hover:from-brand-400 hover:to-brand-600"
               >
                 <Download className="h-4 w-4" aria-hidden="true" /> Export COP (demo)
               </button>
               <button
                 type="button"
                 onClick={() => setShowExportShot(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-brand-300 hover:text-brand-700"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50/70 px-4 py-2.5 text-sm font-medium text-brand-700 transition-colors hover:bg-brand-100"
               >
                 <Expand className="h-4 w-4" aria-hidden="true" /> View real Export dialog
               </button>
@@ -307,7 +315,9 @@ export default function InteractivePdfPreview() {
                     aria-label={`View page ${i + 1}`}
                     aria-current={i === current ? 'page' : undefined}
                     className={`h-8 min-w-8 rounded-lg px-2 text-xs font-semibold transition-all ${
-                      i === current ? 'bg-brand-600 text-white shadow-sm' : 'glass-light text-slate-600 hover:text-brand-700'
+                      i === current
+                        ? 'bg-gold-400 text-brand-900 shadow-md shadow-gold-400/35'
+                        : 'glass-dark text-white hover:border-gold-300/60'
                     }`}
                   >
                     {i + 1}

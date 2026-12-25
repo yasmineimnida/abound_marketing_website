@@ -121,21 +121,30 @@ export default function FeatureShowcase() {
   const Preview = tab.Preview;
 
   return (
-    <section id="features" ref={sectionRef} aria-labelledby="features-heading" className="relative overflow-hidden bg-white py-20 sm:py-24">
+    <section
+      id="features"
+      ref={sectionRef}
+      aria-labelledby="features-heading"
+      className="relative overflow-hidden bg-gradient-to-br from-white via-brand-50/40 to-gold-100/35 py-20 sm:py-24"
+    >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-20 h-80 w-80 rounded-full bg-brand-100/60 blur-3xl"
+        className="pointer-events-none absolute -right-24 top-16 h-96 w-96 rounded-full bg-brand-200/55 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-12 h-72 w-72 rounded-full bg-gold-200/35 blur-3xl"
+        className="pointer-events-none absolute -left-24 bottom-12 h-80 w-80 rounded-full bg-gold-200/50 blur-3xl"
       />
       <div className="container-page relative">
         <Reveal>
           <SectionHeading
             id="features-heading"
             eyebrow="Platform"
-            title="One platform for the office, the field, and the close-out"
+            title={
+              <>
+                One platform for the office, the field, and <span className="text-gradient-emerald">the close-out</span>
+              </>
+            }
             description="Explore the four core workspaces your teams use every day. Switch views or click any screen to inspect full-size."
           />
         </Reveal>
@@ -144,7 +153,7 @@ export default function FeatureShowcase() {
           role="tablist"
           aria-label="Platform features"
           onKeyDown={onKeyDown}
-          className="glass-light mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-1.5 rounded-2xl border border-slate-200/80 p-1.5 lg:grid-cols-4"
+          className="glass-light mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-1.5 rounded-2xl border border-brand-200/70 p-1.5 lg:grid-cols-4"
         >
           {TABS.map((t, i) => {
             const Icon = t.icon;
@@ -162,12 +171,16 @@ export default function FeatureShowcase() {
                 aria-controls={`panel-${t.id}`}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActive(i)}
-                className={`flex items-center gap-2.5 rounded-xl px-3 py-3 text-left text-[13px] font-medium leading-snug transition-colors sm:text-sm ${
-                  selected ? 'bg-white text-brand-700 shadow-sm ring-1 ring-slate-200' : 'text-slate-600 hover:bg-white/70 hover:text-slate-900'
+                className={`flex items-center gap-2.5 rounded-xl px-3 py-3 text-left text-[13px] font-semibold leading-snug transition-all duration-200 sm:text-sm ${
+                  selected
+                    ? 'bg-gradient-to-r from-brand-500 to-brand-600 text-white shadow-lg shadow-brand-500/30'
+                    : 'text-slate-600 hover:bg-brand-50/80 hover:text-brand-700'
                 }`}
               >
                 <span
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${selected ? 'bg-brand-600 text-white' : 'bg-white text-slate-500 ring-1 ring-slate-200'}`}
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+                    selected ? 'bg-white/20 text-gold-300 ring-1 ring-white/25' : 'bg-brand-50 text-brand-600 ring-1 ring-brand-100'
+                  }`}
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
@@ -191,7 +204,7 @@ export default function FeatureShowcase() {
             <ul className="mt-7 space-y-3.5">
               {tab.bullets.map((b) => (
                 <li key={b} className="flex gap-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600 ring-1 ring-brand-100">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-400 to-brand-600 text-white shadow-xs">
                     <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
                   </span>
                   {b}

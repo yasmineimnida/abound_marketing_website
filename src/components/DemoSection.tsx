@@ -142,18 +142,18 @@ export default function DemoSection() {
         loading="lazy"
       />
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-brand-900/92 via-brand-900/78 to-brand-800/70"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-brand-900/82 via-brand-800/58 to-brand-700/40"
         aria-hidden="true"
       />
       <div className="container-page relative grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         {/* Left: value + contact */}
         <Reveal className="text-white">
-          <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-400">
-            <span className="h-px w-5 bg-gold-400" aria-hidden="true" />
+          <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-300">
+            <span className="h-0.5 w-6 rounded-full bg-gradient-to-r from-brand-400 to-gold-400" aria-hidden="true" />
             Book a Demo
           </p>
           <h2 id="demo-heading" className="mt-3 text-3xl font-semibold tracking-tight text-white text-balance sm:text-4xl">
-            See your close-out workflow running in Abarca
+            See your close-out workflow <span className="text-gradient-gold">running in Abarca</span>
           </h2>
           <p className="mt-4 leading-relaxed text-brand-100">
             Tell us a little about your team and we’ll set up a live walkthrough focused on the sites, crews, and deliverables you manage today.
@@ -283,7 +283,7 @@ export default function DemoSection() {
               <button
                 type="submit"
                 disabled={status === 'submitting'}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 disabled:cursor-wait disabled:opacity-80"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/30 transition-all hover:-translate-y-0.5 hover:from-brand-400 hover:to-brand-600 disabled:cursor-wait disabled:opacity-80"
               >
                 {status === 'submitting' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                 {status === 'submitting' ? 'Sending…' : 'Book My Demo'}

@@ -97,7 +97,7 @@ export default function Navbar({ onHome }: { onHome: boolean }) {
           </a>
           <a
             href={href('#demo')}
-            className="hidden rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 sm:inline-flex"
+            className="hidden rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand-500/25 transition-all duration-200 hover:-translate-y-0.5 hover:from-brand-400 hover:to-brand-600 sm:inline-flex"
           >
             Book a Demo
           </a>
