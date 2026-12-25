@@ -1,0 +1,77 @@
+import { CircleCheck, CircleX } from 'lucide-react';
+import SectionHeading from './ui/SectionHeading';
+
+const rows = [
+  {
+    before: 'Site photos texted, emailed, and shared across personal phones and drives.',
+    after: 'Every photo and video lands in the right Close-Out folder and requirement, tagged by site and day.',
+  },
+  {
+    before: 'Hours spent assembling COP PDFs by hand in FastStone Image Viewer and desktop tools.',
+    after: 'One-click, branded Close-Out PDFs with grid presets, Fit/Fill framing, and a full in-browser preview.',
+  },
+  {
+    before: 'Missed shots discovered after the crew leaves—triggering costly return truck rolls.',
+    after: 'A Pre-Departure Check on the crew’s phone flags missing required photos before they leave the site.',
+  },
+  {
+    before: 'Weekly crew schedules coordinated across texts, calls, and email threads.',
+    after: 'A shared Crew Calendar with automated job emails and an Outlook-ready weekly schedule composer.',
+  },
+  {
+    before: 'Pipeline status, invoices, and subcontractor bills scattered across spreadsheets.',
+    after: 'A 9-stage deployment pipeline, invoice generator, and subcontractor billing in one dashboard.',
+  },
+];
+
+export default function BeforeAfter() {
+  return (
+    <section aria-labelledby="switch-heading" className="relative bg-sage py-20 sm:py-28">
+      <div className="container-page">
+        <SectionHeading
+          id="switch-heading"
+          eyebrow="Why Teams Switch to Abarca"
+          title="From scattered photos to a unified field-to-PDF workflow"
+          description="Close-out shouldn’t be the slowest part of a telecom build. Abarca replaces the manual hand-offs between field and office."
+        />
+
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          {/* Before */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-semibold">The manual way</h3>
+              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">Before</span>
+            </div>
+            <ul className="mt-6 space-y-4">
+              {rows.map((r) => (
+                <li key={r.before} className="flex gap-3">
+                  <CircleX className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
+                  <span className="text-sm leading-relaxed text-slate-600 sm:text-[15px]">{r.before}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* After */}
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 p-6 text-white shadow-xl shadow-brand-900/15 sm:p-8">
+            <div className="dot-grid absolute inset-0 opacity-40" aria-hidden="true" />
+            <div className="relative">
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-semibold text-white">With Abarca</h3>
+                <span className="rounded-full bg-gold-400 px-3 py-1 text-xs font-semibold text-brand-900">After</span>
+              </div>
+              <ul className="mt-6 space-y-4">
+                {rows.map((r) => (
+                  <li key={r.after} className="flex gap-3">
+                    <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold-400" aria-hidden="true" />
+                    <span className="text-sm leading-relaxed text-brand-50 sm:text-[15px]">{r.after}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

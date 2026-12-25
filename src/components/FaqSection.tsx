@@ -1,0 +1,99 @@
+import { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+import SectionHeading from './ui/SectionHeading';
+import { SITE } from '../config/site';
+
+const FAQS = [
+  {
+    q: 'Can Abarca replace our FastStone Image Viewer close-out PDF workflow?',
+    a: 'Yes—that’s one of the main reasons it exists. Instead of collecting photos and arranging them manually in desktop tools, photos are uploaded directly into the project’s Close-Out folders. You choose a grid preset (1×1 through 4×2, including the standard 2×4 Pre & Post layout) or custom Columns × Rows, pick Fit or Fill framing, preview the full file in the browser, and export a branded PDF in one click.',
+  },
+  {
+    q: 'What happens when crews have poor or no cell reception on-site?',
+    a: 'The Android app uses an offline-resilient upload queue. Photos and videos are optimized locally and queued; each attachment can be paused, resumed, or retried, so a dropped connection doesn’t mean lost work or a re-shoot.',
+  },
+  {
+    q: 'Can we customize the Close-Out folder structure per project or client?',
+    a: 'Yes. In the Close-Out Project Builder you drag and drop Main Folders, Sub-Folders, and individual photo/video requirements. Custom folders sync to the mobile app immediately—there is no separate publishing step—and exports only render the folders and requirements defined for that project.',
+  },
+  {
+    q: 'Can we export a single day of field work instead of the whole project?',
+    a: 'Yes. Export by Day lets you generate a full-project package (All Days) or isolate a Specific Day of field uploads. Every export is recorded in the project’s export history.',
+  },
+  {
+    q: 'How do our field crews get set up on the Android app?',
+    a: `An Admin creates the user account and assigns the Field Worker role. Crews sign in on their Android device, are prompted to update their password on first login, and immediately see their assigned activity and required close-out photos. Contact us at ${SITE.contactEmail} for current distribution details.`,
+  },
+  {
+    q: 'How do roles and permissions work?',
+    a: 'Abarca uses role-based access control with four roles: Admin, Manager, Engineer, and Field Worker. Each role gets a tailored dashboard and only the capabilities it needs—for example, field workers capture and upload, while managers schedule crews and approve deliverables.',
+  },
+  {
+    q: 'How does the Pre-Departure Check prevent return trips?',
+    a: 'Before a crew leaves a site, the app shows a Pre-Departure Check banner listing any required close-out photos or videos that haven’t been captured yet—so gaps are caught on-site instead of after the truck has left.',
+  },
+  {
+    q: 'Does Abarca handle invoicing and subcontractor billing?',
+    a: 'Yes. A multi-step Invoice Generator handles calculations and validation, Invoice Reports are tracked across devices, and Subcontractor Invoice Management sends automated email notices and reminders.',
+  },
+];
+
+export default function FaqSection() {
+  const [open, setOpen] = useState<number | null>(0);
+
+  return (
+    <section id="faq" aria-labelledby="faq-heading" className="py-20 sm:py-28">
+      <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div>
+          <SectionHeading
+            id="faq-heading"
+            align="left"
+            eyebrow="FAQ"
+            title="Questions from telecom teams"
+            description="Can’t find what you’re looking for? Book a demo and we’ll walk through your exact close-out requirements."
+          />
+          <a href="#demo" className="mt-6 inline-flex text-sm font-semibold text-brand-700 hover:underline">
+            Talk to our team →
+          </a>
+        </div>
+
+        <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+          {FAQS.map((f, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={f.q}>
+                <h3 className="text-base">
+                  <button
+                    type="button"
+                    id={`faq-btn-${i}`}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${i}`}
+                    onClick={() => setOpen(isOpen ? null : i)}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-[15px] font-medium text-slate-900 hover:text-brand-700 sm:px-6"
+                  >
+                    {f.q}
+                    <ChevronDown
+                      className={`h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 ${isOpen ? 'rotate-180 text-brand-600' : ''}`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </h3>
+                <div
+                  id={`faq-panel-${i}`}
+                  role="region"
+                  aria-labelledby={`faq-btn-${i}`}
+                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+                  hidden={!isOpen}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-5 pb-5 text-sm leading-relaxed text-slate-600 sm:px-6">{f.a}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,308 @@
+import { useState } from 'react';
+import { CalendarDays, Download, Expand, Eye, History, LayoutGrid } from 'lucide-react';
+import SectionHeading from './ui/SectionHeading';
+import PhotoTile, { type SceneKind } from './ui/PhotoTile';
+import ScreenshotLightbox from './ui/ScreenshotLightbox';
+import { BRAND } from '../config/site';
+
+const PRESETS = [
+  { cols: 2, rows: 2 },
+  { cols: 2, rows: 3 },
+  { cols: 2, rows: 4 },
+  { cols: 3, rows: 3 },
+] as const;
+
+const DAYS = [
+  { day: 1, label: 'Day 1 · Mon' },
+  { day: 2, label: 'Day 2 · Tue' },
+  { day: 3, label: 'Day 3 · Wed' },
+];
+
+const PHOTOS: { label: string; day: number; scene: SceneKind }[] = [
+  { label: 'Pre — Pole Base', day: 1, scene: 'foundation' },
+  { label: 'Post — Pole Base', day: 1, scene: 'foundation' },
+  { label: 'Pre — Antenna Mount', day: 1, scene: 'tower' },
+  { label: 'Post — Antenna Mount', day: 2, scene: 'tower' },
+  { label: 'Pre — Radio Cabinet', day: 2, scene: 'cabinet' },
+  { label: 'Post — Radio Cabinet', day: 2, scene: 'cabinet' },
+  { label: 'Pre — Meter Socket', day: 2, scene: 'meter' },
+  { label: 'Post — Meter Socket', day: 3, scene: 'meter' },
+  { label: 'Radio Serial Plate', day: 3, scene: 'serial' },
+  { label: 'Grounding Bar', day: 3, scene: 'cabinet' },
+  { label: 'Site Overview — North', day: 3, scene: 'tower' },
+  { label: 'Site Overview — South', day: 3, scene: 'tower' },
+];
+
+type Scope = 'all' | 'day';
+type Template = 'Abound' | 'KGI';
+
+function Segmented<T extends string | number>({
+  label,
+  options,
+  value,
+  onChange,
+  render,
+}: {
+  label: string;
+  options: readonly T[];
+  value: T;
+  onChange: (v: T) => void;
+  render?: (v: T) => string;
+}) {
+  return (
+    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1">
+      {options.map((opt) => {
+        const checked = opt === value;
+        return (
+          <button
+            key={String(opt)}
+            type="button"
+            role="radio"
+            aria-checked={checked}
+            onClick={() => onChange(opt)}
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors sm:text-[13px] ${
+              checked ? 'bg-white text-brand-700 shadow-sm ring-1 ring-slate-200' : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            {render ? render(opt) : String(opt)}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export default function InteractivePdfPreview() {
+  const [presetIdx, setPresetIdx] = useState(2);
+  const [scope, setScope] = useState<Scope>('all');
+  const [day, setDay] = useState(2);
+  const [framing, setFraming] = useState<'fit' | 'fill'>('fit');
+  const [template, setTemplate] = useState<Template>('Abound');
+  const [page, setPage] = useState(0);
+  const [history, setHistory] = useState<string[]>([]);
+  const [showExportShot, setShowExportShot] = useState(false);
+
+  const { cols, rows } = PRESETS[presetIdx];
+  const perPage = cols * rows;
+  const photos = scope === 'all' ? PHOTOS : PHOTOS.filter((p) => p.day === day);
+  const pages = Math.max(1, Math.ceil(photos.length / perPage));
+  const current = Math.min(page, pages - 1);
+  const visible = photos.slice(current * perPage, current * perPage + perPage);
+  const cells = Array.from({ length: perPage }, (_, i) => visible[i]);
+  const scopeLabel = scope === 'all' ? 'All Days' : DAYS.find((d) => d.day === day)!.label;
+  const isAbound = template === 'Abound';
+
+  const exportDemo = () =>
+    setHistory((h) => [`${scopeLabel} · ${cols}×${rows} · ${framing === 'fit' ? 'Fit' : 'Fill'} · ${pages} pg`, ...h].slice(0, 3));
+
+  return (
+    <section id="closeout-pdf" aria-labelledby="pdf-heading" className="relative overflow-hidden bg-brand-50/60 py-20 sm:py-28">
+      <div className="dot-grid-light absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" aria-hidden="true" />
+      <div className="container-page relative">
+        <SectionHeading
+          id="pdf-heading"
+          eyebrow="Spotlight · Automated Close-Out PDF Engine"
+          title="Client-ready COP PDFs, laid out exactly how your client wants them"
+          description="Pick a photo grid, choose All Days or a Specific Day, and watch the page reorganize. This is the same logic that powers Abarca’s one-click export and full in-browser preview."
+        />
+
+        <div className="mt-14 grid items-start gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
+          {/* Controls */}
+          <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+            <div>
+              <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-900">
+                <LayoutGrid className="h-4 w-4 text-brand-600" aria-hidden="true" /> Photo grid (Columns × Rows)
+              </p>
+              <Segmented
+                label="Photo grid preset"
+                options={[0, 1, 2, 3] as const}
+                value={presetIdx as 0 | 1 | 2 | 3}
+                onChange={(v) => {
+                  setPresetIdx(v);
+                  setPage(0);
+                }}
+                render={(v) => `${PRESETS[v].cols}×${PRESETS[v].rows}`}
+              />
+              <p className="mt-2 text-xs text-slate-500">
+                The full product supports presets from 1×1 through 4×2 plus custom Columns × Rows. 2×4 is the standard Pre &amp; Post layout.
+              </p>
+            </div>
+
+            <div>
+              <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-900">
+                <CalendarDays className="h-4 w-4 text-brand-600" aria-hidden="true" /> Export by day
+              </p>
+              <Segmented
+                label="Export scope"
+                options={['all', 'day'] as const}
+                value={scope}
+                onChange={(v) => {
+                  setScope(v);
+                  setPage(0);
+                }}
+                render={(v) => (v === 'all' ? 'All Days' : 'Specific Day')}
+              />
+              {scope === 'day' && (
+                <div className="mt-3 animate-fade-in">
+                  <Segmented
+                    label="Field upload day"
+                    options={[1, 2, 3] as const}
+                    value={day as 1 | 2 | 3}
+                    onChange={(v) => {
+                      setDay(v);
+                      setPage(0);
+                    }}
+                    render={(v) => DAYS[v - 1].label}
+                  />
+                </div>
+              )}
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2">
+              <div>
+                <p className="mb-2 text-sm font-semibold text-slate-900">Photo framing</p>
+                <Segmented label="Photo framing" options={['fit', 'fill'] as const} value={framing} onChange={setFraming} render={(v) => (v === 'fit' ? 'Fit' : 'Fill')} />
+              </div>
+              <div>
+                <p className="mb-2 text-sm font-semibold text-slate-900">Report template</p>
+                <Segmented label="Report template" options={['Abound', 'KGI'] as const} value={template} onChange={setTemplate} />
+              </div>
+            </div>
+
+            <dl className="grid grid-cols-2 gap-3 rounded-xl bg-sage p-4 text-sm ring-1 ring-slate-200 sm:grid-cols-4">
+              {[
+                ['Scope', scopeLabel],
+                ['Photos', String(photos.length)],
+                ['Grid', `${cols}×${rows}`],
+                ['Pages', String(pages)],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt className="text-[11px] uppercase tracking-wide text-slate-500">{k}</dt>
+                  <dd className="mt-0.5 font-semibold text-slate-900">{v}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={exportDemo}
+                className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" /> Export COP (demo)
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowExportShot(true)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-brand-300 hover:text-brand-700"
+              >
+                <Expand className="h-3.5 w-3.5" aria-hidden="true" /> See real Export modal
+              </button>
+              <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
+                <Eye className="h-4 w-4" aria-hidden="true" /> Full-file preview before download
+              </span>
+            </div>
+
+            {history.length > 0 && (
+              <div className="animate-fade-in" aria-live="polite">
+                <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+                  <History className="h-3.5 w-3.5" aria-hidden="true" /> Export history
+                </p>
+                <ul className="mt-2 space-y-1">
+                  {history.map((h, i) => (
+                    <li key={h + i} className="rounded-lg bg-slate-50 px-3 py-1.5 text-xs text-slate-600 ring-1 ring-slate-200">
+                      {h} <span className="text-slate-500">· {i === 0 ? 'just now' : 'earlier'}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+
+          {/* Live mini PDF page */}
+          <div className="relative mx-auto w-full max-w-[440px]">
+            <div className="absolute inset-x-6 -bottom-3 top-3 rounded-lg bg-slate-300/50" aria-hidden="true" />
+            <figure
+              className="relative flex aspect-[8.5/11] flex-col rounded-lg bg-white p-[5%] shadow-2xl shadow-slate-900/15 ring-1 ring-slate-200"
+              aria-label={`Close-Out PDF page preview: ${scopeLabel}, ${cols} by ${rows} grid, ${framing} framing, page ${current + 1} of ${pages}`}
+            >
+              {/* Header */}
+              <div className={`flex items-center justify-between rounded px-2.5 py-1.5 ${isAbound ? 'bg-brand-600 text-white' : 'bg-slate-800 text-white'}`}>
+                {isAbound ? (
+                  <span className="inline-flex items-center gap-1.5">
+                    <img src={BRAND.logoWhiteSrc} alt="Abarca" width={453} height={154} className="h-3.5 w-auto object-contain" />
+                    <span className="text-[8px] font-semibold tracking-wide text-brand-100 sm:text-[9px]">· CLOSE-OUT PACKAGE</span>
+                  </span>
+                ) : (
+                  <span className="text-[9px] font-semibold tracking-wide sm:text-[10px]">KGI · CLOSE-OUT PACKAGE</span>
+                )}
+                <span className={`text-[8px] sm:text-[9px] ${isAbound ? 'text-gold-300' : 'text-slate-300'}`}>{scopeLabel}</span>
+              </div>
+              <div className="mt-1.5 grid grid-cols-3 gap-1 border-b border-slate-200 pb-1.5 text-[7px] text-slate-500 sm:text-[8px]">
+                <span>
+                  Site: <b className="font-semibold text-slate-800">A-102</b>
+                </span>
+                <span>Folder: Equipment Install</span>
+                <span className="text-right">Pre &amp; Post</span>
+              </div>
+
+              {/* Grid */}
+              <div
+                key={`${presetIdx}-${scope}-${day}-${current}`}
+                className="mt-2 grid min-h-0 flex-1 animate-fade-in gap-1.5"
+                style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}
+              >
+                {cells.map((p, i) =>
+                  p ? (
+                    <div key={p.label} className="flex min-h-0 flex-col overflow-hidden rounded-sm ring-1 ring-slate-200">
+                      <PhotoTile scene={p.scene} framing={framing} className="min-h-0 flex-1" />
+                      <div className="flex items-center justify-between gap-1 bg-white px-1 py-0.5">
+                        <span className="truncate text-[6.5px] font-medium text-slate-700 sm:text-[7.5px]">{p.label}</span>
+                        <span className="shrink-0 text-[6px] text-slate-500 sm:text-[7px]">D{p.day}</span>
+                      </div>
+                    </div>
+                  ) : (
+                    <div key={`empty-${i}`} className="rounded-sm border border-dashed border-slate-200" aria-hidden="true" />
+                  ),
+                )}
+              </div>
+
+              {/* Footer */}
+              <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-1.5 text-[7px] text-slate-500 sm:text-[8px]">
+                <span>Generated by Abarca</span>
+                <span>
+                  Page {current + 1} of {pages}
+                </span>
+              </div>
+            </figure>
+
+            {pages > 1 && (
+              <div className="relative mt-6 flex items-center justify-center gap-2">
+                {Array.from({ length: pages }, (_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => setPage(i)}
+                    aria-label={`View page ${i + 1}`}
+                    aria-current={i === current ? 'page' : undefined}
+                    className={`h-8 min-w-8 rounded-lg px-2 text-xs font-semibold ${
+                      i === current ? 'bg-brand-600 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:text-brand-700'
+                    }`}
+                  >
+                    {i + 1}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+      <ScreenshotLightbox
+        src={showExportShot ? BRAND.screenshots.pdfExportPreview : null}
+        alt="Abarca Export Close-Out Package dialog showing PDF layout templates, Fit vs Fill sizing, Export Day selector, and 2×4 photo grid organization"
+        caption="Real Abarca Export Close-Out Package dialog — Site Info, PDF Layout, Media Sizing, Export Day, and Photo Organization."
+        onClose={() => setShowExportShot(false)}
+      />
+    </section>
+  );
+}
