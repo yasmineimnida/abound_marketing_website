@@ -53,7 +53,7 @@ export default function SecurityStrip() {
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {items.map(({ icon: Icon, title, body }, idx) => (
             <li key={title} className="h-full">
-              <Reveal delay={idx * 65} className="h-full">
+              <Reveal delay={idx * 85} variant="scale" className="h-full">
                 <TiltCard
                   maxTilt={7}
                   lift={10}

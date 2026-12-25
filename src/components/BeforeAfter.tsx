@@ -33,14 +33,14 @@ export default function BeforeAfter() {
       aria-labelledby="switch-heading"
       className="relative isolate overflow-x-clip bg-midnight py-20 sm:py-28"
     >
-      {/* Centered soft ambient depth — dissolves completely before section edges */}
+      {/* Centered breathing ambient depth */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/4 top-1/2 -z-10 h-[26rem] w-[26rem] -translate-y-1/2 rounded-full bg-brand-500/14 blur-[120px]"
+        className="animate-aurora pointer-events-none absolute left-1/4 top-1/2 -z-10 h-[26rem] w-[26rem] -translate-y-1/2 rounded-full bg-brand-500/14 blur-[120px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-1/4 top-1/2 -z-10 h-[22rem] w-[22rem] -translate-y-1/2 rounded-full bg-gold-400/12 blur-[120px]"
+        className="animate-aurora-alt pointer-events-none absolute right-1/4 top-1/2 -z-10 h-[22rem] w-[22rem] -translate-y-1/2 rounded-full bg-gold-400/12 blur-[120px]"
       />
 
       <div className="container-page">
@@ -59,8 +59,8 @@ export default function BeforeAfter() {
         </Reveal>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          {/* Before — frosted dark card with soft rose contrast */}
-          <Reveal delay={80}>
+          {/* Before — glides in from left */}
+          <Reveal delay={80} variant="left">
             <TiltCard
               maxTilt={4.5}
               lift={8}
@@ -82,8 +82,8 @@ export default function BeforeAfter() {
             </TiltCard>
           </Reveal>
 
-          {/* After — glowing emerald glass card with signal waves */}
-          <Reveal delay={160}>
+          {/* After — glides in from right */}
+          <Reveal delay={180} variant="right">
             <TiltCard
               maxTilt={4.5}
               lift={12}

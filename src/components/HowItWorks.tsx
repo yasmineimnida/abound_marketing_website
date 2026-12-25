@@ -66,7 +66,7 @@ export default function HowItWorks() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[24rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-brand-400/14 via-gold-400/10 to-brand-400/14 blur-[120px]"
+        className="animate-aurora pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[24rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-brand-400/14 via-gold-400/10 to-brand-400/14 blur-[120px]"
       />
       <div className="container-page relative">
         <Reveal>
@@ -86,7 +86,7 @@ export default function HowItWorks() {
         <ol className="relative mt-14 grid gap-6 lg:grid-cols-3 lg:gap-10">
           {steps.map(({ n, icon: Icon, title, body, points, accent, iconBg }, idx) => (
             <li key={n} className="relative">
-              <Reveal delay={idx * 90} className="h-full">
+              <Reveal delay={idx * 130} variant="scale" className="h-full">
                 <TiltCard
                   maxTilt={6}
                   lift={10}
@@ -117,9 +117,9 @@ export default function HowItWorks() {
               {idx < steps.length - 1 && (
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-8 top-1/2 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full border border-brand-400/30 bg-midnight text-brand-400 lg:flex"
+                  className="pointer-events-none absolute -right-8 top-1/2 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full border border-brand-400/35 bg-midnight text-brand-400 shadow-[0_0_12px_rgba(0,208,104,0.25)] lg:flex"
                 >
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="animate-arrow-nudge h-3.5 w-3.5" />
                 </span>
               )}
             </li>

@@ -134,11 +134,11 @@ export default function FeatureShowcase() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-12 top-1/3 -z-10 h-[28rem] w-[28rem] rounded-full bg-brand-400/16 blur-[130px]"
+        className="animate-aurora pointer-events-none absolute right-12 top-1/3 -z-10 h-[28rem] w-[28rem] rounded-full bg-brand-400/16 blur-[130px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-12 bottom-1/4 -z-10 h-[22rem] w-[22rem] rounded-full bg-gold-400/12 blur-[120px]"
+        className="animate-aurora-alt pointer-events-none absolute left-12 bottom-1/4 -z-10 h-[22rem] w-[22rem] rounded-full bg-gold-400/12 blur-[120px]"
       />
       <div className="container-page relative">
         <Reveal>
@@ -202,7 +202,7 @@ export default function FeatureShowcase() {
           role="tabpanel"
           aria-labelledby={`tab-${tab.id}`}
           tabIndex={0}
-          className="mt-12 grid animate-fade-in items-start gap-10 rounded-2xl lg:grid-cols-[0.9fr_1.1fr] lg:gap-14"
+          className="animate-panel-enter mt-12 grid items-start gap-10 rounded-2xl lg:grid-cols-[0.9fr_1.1fr] lg:gap-14"
         >
           <div className="lg:pt-4">
             <h3 className="text-2xl font-bold tracking-tight text-white text-balance sm:text-[1.75rem]">{tab.title}</h3>

@@ -131,7 +131,7 @@ export default function InteractivePdfPreview() {
 
         <div className="mt-14 grid items-start gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
           {/* Dark frosted glass controls */}
-          <Reveal delay={80}>
+          <Reveal delay={80} variant="left">
             <div className="glass-dark space-y-6 rounded-2xl p-5 sm:p-7">
               <div>
                 <p className="mb-2.5 flex items-center gap-2 text-sm font-semibold text-white">
@@ -252,8 +252,8 @@ export default function InteractivePdfPreview() {
             </div>
           </Reveal>
 
-          {/* Live 3D-tilting mini PDF sheet */}
-          <Reveal delay={160} className="relative mx-auto w-full max-w-[440px]">
+          {/* Live COP PDF sheet */}
+          <Reveal delay={180} variant="right" className="relative mx-auto w-full max-w-[440px]">
             <TiltCard maxTilt={8} lift={12} glare="dark" className="rounded-xl">
               <div
                 className="pointer-events-none absolute inset-x-4 -bottom-3 top-3 rounded-xl border border-brand-400/25 bg-brand-900/50 backdrop-blur-sm"
@@ -297,7 +297,11 @@ export default function InteractivePdfPreview() {
                 >
                   {cells.map((p, i) =>
                     p ? (
-                      <div key={p.label} className="flex min-h-0 flex-col overflow-hidden rounded-sm bg-white/95 ring-1 ring-brand-200/80">
+                      <div
+                        key={p.label}
+                        style={{ animationDelay: `${i * 35}ms` }}
+                        className="animate-cell-pop flex min-h-0 flex-col overflow-hidden rounded-sm bg-white/95 ring-1 ring-brand-200/80"
+                      >
                         <PhotoTile photo={p.photo} alt={p.label} framing={framing} className="min-h-0 flex-1" />
                         <div className="flex items-center justify-between gap-1 bg-brand-50/90 px-1 py-0.5">
                           <span className="truncate text-[6.5px] font-medium text-brand-900 sm:text-[7.5px]">{p.label}</span>

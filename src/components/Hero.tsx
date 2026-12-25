@@ -22,39 +22,47 @@ export default function Hero() {
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-44 bg-gradient-to-t from-midnight via-midnight/70 to-transparent"
         aria-hidden="true"
       />
-      {/* Vibrant emerald radial glow */}
+      {/* Breathing vibrant emerald ambient aura */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-8 -z-20 h-[26rem] w-[26rem] rounded-full bg-brand-400/20 blur-[110px]"
+        className="animate-aurora pointer-events-none absolute -left-32 top-8 -z-20 h-[26rem] w-[26rem] rounded-full bg-brand-400/22 blur-[110px]"
       />
-      {/* Pathwave-style sweeping 3D contour signal waves, feathered at bottom */}
-      <SignalWaves className="wave-fade absolute inset-x-0 bottom-4 -z-10 h-64 w-full opacity-85 sm:h-80" />
+      {/* Pathwave-style sweeping 3D contour signal waves with flowing light pulses */}
+      <SignalWaves className="wave-fade absolute inset-x-0 bottom-4 -z-10 h-64 w-full opacity-90 sm:h-80" />
 
       <div className="container-page grid items-center gap-12 pb-20 pt-12 sm:pt-16 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 lg:pb-28 lg:pt-20">
-        <div className="max-w-xl animate-fade-in">
-          <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] text-brand-400">
+        <div className="max-w-xl">
+          <p className="animate-fade-in inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] text-brand-400">
             <span className="h-0.5 w-6 rounded-full bg-gradient-to-r from-brand-400 to-gold-400" aria-hidden="true" />
             Telecom Field Operations &amp; Close-Out
           </p>
 
           <h1
             id="hero-heading"
-            className="mt-5 text-4xl font-bold leading-[1.06] tracking-tight text-white text-balance sm:text-5xl lg:text-[3.5rem]"
+            style={{ animationDelay: '90ms' }}
+            className="animate-fade-in mt-5 text-4xl font-bold leading-[1.06] tracking-tight text-white text-balance sm:text-5xl lg:text-[3.5rem]"
           >
             Power field operations to{' '}
             <span className="text-gradient-vibrant">save time and close out faster.</span>
           </h1>
 
-          <p className="mt-6 text-base leading-relaxed text-brand-100/90 sm:text-lg">
+          <p
+            style={{ animationDelay: '180ms' }}
+            className="animate-fade-in mt-6 text-base leading-relaxed text-brand-100/90 sm:text-lg"
+          >
             Abarca is a purpose-built web and Android platform that connects telecom crews to the office in real time—from
             NTP and site surveys to automated Close-Out Package PDFs and invoicing.
           </p>
 
-          <div className="mt-9 flex flex-col gap-3.5 sm:flex-row">
+          <div style={{ animationDelay: '270ms' }} className="animate-fade-in mt-9 flex flex-col gap-3.5 sm:flex-row">
             <a
               href="#demo"
-              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-brand-400 to-brand-500 px-7 py-4 text-xs font-bold uppercase tracking-[0.1em] text-midnight shadow-[0_14px_36px_-8px_rgba(0,208,104,0.6)] transition-colors duration-200 hover:brightness-110"
+              className="relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-gradient-to-r from-brand-400 to-brand-500 px-7 py-4 text-xs font-bold uppercase tracking-[0.1em] text-midnight shadow-[0_14px_36px_-8px_rgba(0,208,104,0.6)] transition-colors duration-200 hover:brightness-110"
             >
+              <span
+                aria-hidden="true"
+                className="animate-sheen pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-transparent via-white/45 to-transparent"
+              />
               Schedule a Demo
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>

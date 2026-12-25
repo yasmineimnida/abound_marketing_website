@@ -16,12 +16,15 @@ export default function HeroStage3D() {
     <div className="relative mx-auto w-full max-w-2xl pt-6 sm:pt-10">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-6 -z-10 rounded-full bg-radial from-brand-400/30 via-gold-400/15 to-transparent blur-3xl"
+        className="animate-aurora-alt pointer-events-none absolute -inset-6 -z-10 rounded-full bg-radial from-brand-400/32 via-gold-400/16 to-transparent blur-3xl"
       />
 
       <div className="grid grid-cols-3 items-end gap-3 sm:gap-4">
         {/* Card 1 — Vibrant Golden-Hour 5G Tower Portrait */}
-        <div className="relative aspect-[9/15] overflow-hidden rounded-3xl border border-white/20 bg-midnight-soft shadow-2xl shadow-black/50">
+        <div
+          style={{ animationDelay: '160ms' }}
+          className="animate-panel-enter relative aspect-[9/15] overflow-hidden rounded-3xl border border-white/20 bg-midnight-soft shadow-2xl shadow-black/50"
+        >
           <img
             src={BRAND.backgrounds.heroTower}
             alt="Sunlit 5G telecommunications tower at golden hour"
@@ -36,7 +39,7 @@ export default function HeroStage3D() {
         </div>
 
         {/* Card 2 (Center Elevated) — Mobile App with Connected Feature Icons */}
-        <div className="relative -translate-y-6 sm:-translate-y-10">
+        <div style={{ animationDelay: '260ms' }} className="animate-panel-enter relative -translate-y-6 sm:-translate-y-10">
           <div className="pointer-events-none relative h-20 w-full sm:h-24" aria-hidden="true">
             {FLOATING_ICONS.map(({ icon: Icon, offset, lineH, color }, idx) => (
               <div
@@ -44,8 +47,11 @@ export default function HeroStage3D() {
                 className={`absolute flex flex-col items-center ${offset} ${idx % 2 === 0 ? 'animate-float-slow' : 'animate-float-reverse'} motion-reduce:animate-none`}
               >
                 <span
-                  className={`flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br shadow-[0_10px_24px_-4px_rgba(0,208,104,0.5)] ring-2 ring-white/80 sm:h-11 sm:w-11 ${color}`}
+                  className={`relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br shadow-[0_10px_24px_-4px_rgba(0,208,104,0.5)] ring-2 ring-white/80 sm:h-11 sm:w-11 ${color}`}
                 >
+                  {idx === 0 && (
+                    <span className="animate-signal-ring absolute inset-0 rounded-xl border border-brand-400" />
+                  )}
                   <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                 </span>
                 <span className={`w-px bg-gradient-to-b from-brand-300/90 to-transparent ${lineH}`} />
@@ -68,7 +74,10 @@ export default function HeroStage3D() {
         </div>
 
         {/* Card 3 — Steel Tower + Live COP Export Preview */}
-        <div className="relative aspect-[9/15] overflow-hidden rounded-3xl border border-white/20 bg-midnight-soft shadow-2xl shadow-black/50">
+        <div
+          style={{ animationDelay: '360ms' }}
+          className="animate-panel-enter relative aspect-[9/15] overflow-hidden rounded-3xl border border-white/20 bg-midnight-soft shadow-2xl shadow-black/50"
+        >
           <img
             src={BRAND.backgrounds.infraTower}
             alt="Telecommunications tower antennas and microwave dishes"

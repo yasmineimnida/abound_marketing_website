@@ -57,7 +57,7 @@ export default function FaqSection() {
         className="pointer-events-none absolute right-1/4 top-1/2 -z-10 h-[24rem] w-[28rem] -translate-y-1/2 rounded-full bg-brand-400/10 blur-[120px]"
       />
       <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <Reveal>
+        <Reveal variant="left">
           <SectionHeading
             id="faq-heading"
             tone="dark"
@@ -75,7 +75,7 @@ export default function FaqSection() {
           </a>
         </Reveal>
 
-        <Reveal delay={100}>
+        <Reveal delay={120} variant="right">
           <div className="glass-dark divide-y divide-white/10 overflow-hidden rounded-2xl">
             {FAQS.map((f, i) => {
               const isOpen = open === i;
@@ -106,8 +106,10 @@ export default function FaqSection() {
                     id={`faq-panel-${i}`}
                     role="region"
                     aria-labelledby={`faq-btn-${i}`}
-                    className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
-                    hidden={!isOpen}
+                    aria-hidden={!isOpen}
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
                   >
                     <div className="overflow-hidden">
                       <p className="px-5 pb-5 text-sm leading-relaxed text-brand-100/80 sm:px-6">{f.a}</p>

@@ -159,7 +159,7 @@ export default function DemoSection() {
       <SignalWaves className="wave-fade absolute inset-x-0 bottom-6 -z-10 h-60 w-full opacity-80" flip />
       <div className="container-page relative grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         {/* Left: value + contact */}
-        <Reveal className="text-white">
+        <Reveal variant="left" className="text-white">
           <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] text-brand-400">
             <span className="h-0.5 w-6 rounded-full bg-gradient-to-r from-brand-400 to-gold-400" aria-hidden="true" />
             Schedule a Demo
@@ -193,7 +193,7 @@ export default function DemoSection() {
         </Reveal>
 
         {/* Right: frosted dark emerald glass form card */}
-        <Reveal delay={120}>
+        <Reveal delay={140} variant="right">
           <div className="glass-emerald rounded-2xl p-6 sm:p-8">
             {status === 'success' ? (
               <div ref={successRef} tabIndex={-1} role="status" className="flex animate-fade-in flex-col items-center py-10 text-center focus:outline-none">

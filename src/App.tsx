@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
+import ScrollProgress from './components/ui/ScrollProgress';
 import Hero from './components/Hero';
 import BeforeAfter from './components/BeforeAfter';
 import FeatureShowcase from './components/FeatureShowcase';
@@ -44,6 +45,7 @@ export default function App() {
       >
         Skip to content
       </a>
+      <ScrollProgress />
       <Navbar onHome={route === 'home'} />
       <main id="main">
         {route === 'home' ? (
