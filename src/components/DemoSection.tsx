@@ -1,5 +1,6 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { CircleAlert, CircleCheck, Loader2, Mail, MapPin, Phone } from 'lucide-react';
+import Reveal from './ui/Reveal';
 import { BRAND, SITE, isPlaceholder } from '../config/site';
 
 const ROLES = [
@@ -141,12 +142,12 @@ export default function DemoSection() {
         loading="lazy"
       />
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-brand-900/95 via-brand-900/86 to-brand-800/78"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-brand-900/92 via-brand-900/78 to-brand-800/70"
         aria-hidden="true"
       />
       <div className="container-page relative grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         {/* Left: value + contact */}
-        <div className="text-white">
+        <Reveal className="text-white">
           <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-400">
             <span className="h-px w-5 bg-gold-400" aria-hidden="true" />
             Book a Demo
@@ -166,7 +167,7 @@ export default function DemoSection() {
             ))}
           </ul>
 
-          <address className="mt-10 grid gap-3 rounded-2xl bg-white/5 p-5 not-italic ring-1 ring-white/10">
+          <address className="glass-dark mt-10 grid gap-3 rounded-2xl p-5 not-italic">
             <a href={isPlaceholder(SITE.contactEmail) ? '#demo' : `mailto:${SITE.contactEmail}`} className="flex items-center gap-3 text-sm text-white hover:text-gold-300">
               <Mail className="h-4 w-4 text-gold-400" aria-hidden="true" /> {SITE.contactEmail}
             </a>
@@ -177,10 +178,11 @@ export default function DemoSection() {
               <MapPin className="h-4 w-4 text-gold-400" aria-hidden="true" /> {SITE.companyLocation}
             </p>
           </address>
-        </div>
+        </Reveal>
 
-        {/* Right: form */}
-        <div className="rounded-2xl bg-white p-6 shadow-2xl shadow-brand-900/30 sm:p-8">
+        {/* Right: frosted glass form card */}
+        <Reveal delay={120}>
+          <div className="rounded-2xl border border-white/60 bg-white/92 p-6 shadow-2xl shadow-black/35 backdrop-blur-xl sm:p-8">
           {status === 'success' ? (
             <div ref={successRef} tabIndex={-1} role="status" className="flex animate-fade-in flex-col items-center py-10 text-center focus:outline-none">
               <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-50 ring-8 ring-brand-50/50">
@@ -295,7 +297,8 @@ export default function DemoSection() {
               </p>
             </form>
           )}
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

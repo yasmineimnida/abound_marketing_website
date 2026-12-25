@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { CalendarDays, Check, FolderTree, Receipt, Smartphone, type LucideIcon } from 'lucide-react';
 import SectionHeading from './ui/SectionHeading';
+import Reveal from './ui/Reveal';
 import CloseoutPreview from './previews/CloseoutPreview';
 import MobilePreview from './previews/MobilePreview';
 import PipelinePreview from './previews/PipelinePreview';
@@ -120,20 +121,30 @@ export default function FeatureShowcase() {
   const Preview = tab.Preview;
 
   return (
-    <section id="features" ref={sectionRef} aria-labelledby="features-heading" className="relative bg-white py-20 sm:py-24">
-      <div className="container-page">
-        <SectionHeading
-          id="features-heading"
-          eyebrow="Platform"
-          title="One platform for the office, the field, and the close-out"
-          description="Explore the four core workspaces your teams use every day. Switch views or click any screen to inspect full-size."
-        />
+    <section id="features" ref={sectionRef} aria-labelledby="features-heading" className="relative overflow-hidden bg-white py-20 sm:py-24">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-20 h-80 w-80 rounded-full bg-brand-100/60 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 bottom-12 h-72 w-72 rounded-full bg-gold-200/35 blur-3xl"
+      />
+      <div className="container-page relative">
+        <Reveal>
+          <SectionHeading
+            id="features-heading"
+            eyebrow="Platform"
+            title="One platform for the office, the field, and the close-out"
+            description="Explore the four core workspaces your teams use every day. Switch views or click any screen to inspect full-size."
+          />
+        </Reveal>
 
         <div
           role="tablist"
           aria-label="Platform features"
           onKeyDown={onKeyDown}
-          className="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-1.5 rounded-xl border border-slate-200 bg-sage p-1.5 lg:grid-cols-4"
+          className="glass-light mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-1.5 rounded-2xl border border-slate-200/80 p-1.5 lg:grid-cols-4"
         >
           {TABS.map((t, i) => {
             const Icon = t.icon;

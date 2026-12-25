@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Expand } from 'lucide-react';
 import PreviewFrame from './PreviewFrame';
 import ScreenshotLightbox from '../ui/ScreenshotLightbox';
+import TiltCard from '../ui/TiltCard';
 import { BRAND } from '../../config/site';
 
 const SCREENS = [
@@ -26,35 +27,33 @@ export default function MobilePreview() {
 
   return (
     <>
-      <PreviewFrame
-        header={
-          <span className="text-xs font-semibold text-slate-700">Abarca Android Field Crew App</span>
-        }
-      >
+      <PreviewFrame header={<span className="text-xs font-semibold text-slate-700">Abarca Android Field Crew App</span>}>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           {SCREENS.map((screen) => (
             <div key={screen.id} className="flex flex-col items-center">
-              <button
-                type="button"
-                onClick={() => setZoomed(screen)}
-                aria-label={`Inspect ${screen.title} full screen`}
-                className="group relative w-full max-w-[235px] rounded-[1.85rem] bg-slate-950 p-1.5 shadow-xl shadow-slate-900/15 ring-1 ring-slate-900/10 transition-transform duration-200 hover:-translate-y-0.5"
-              >
-                <div className="overflow-hidden rounded-[1.5rem] bg-white">
-                  <img
-                    src={screen.src}
-                    alt={screen.alt}
-                    width={780}
-                    height={1688}
-                    className="block h-auto w-full"
-                    loading="lazy"
-                  />
-                </div>
-                <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-lg bg-slate-900/80 px-2 py-1 text-[10px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
-                  <Expand className="h-3 w-3" aria-hidden="true" /> Zoom
-                </span>
-              </button>
-              <p className="mt-3 text-center text-xs font-semibold text-slate-900">{screen.title}</p>
+              <TiltCard maxTilt={8} lift={12} glare="dark" className="w-full max-w-[235px] rounded-[1.85rem]">
+                <button
+                  type="button"
+                  onClick={() => setZoomed(screen)}
+                  aria-label={`Inspect ${screen.title} full screen`}
+                  className="group relative block w-full rounded-[1.85rem] bg-slate-950 p-1.5 shadow-2xl shadow-brand-900/20 ring-1 ring-white/15"
+                >
+                  <div className="overflow-hidden rounded-[1.5rem] bg-white">
+                    <img
+                      src={screen.src}
+                      alt={screen.alt}
+                      width={780}
+                      height={1688}
+                      className="block h-auto w-full"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-lg bg-slate-900/80 px-2 py-1 text-[10px] font-medium text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                    <Expand className="h-3 w-3" aria-hidden="true" /> Zoom
+                  </span>
+                </button>
+              </TiltCard>
+              <p className="mt-3.5 text-center text-xs font-semibold text-slate-900">{screen.title}</p>
               <p className="mt-0.5 max-w-[240px] text-center text-[11px] leading-relaxed text-slate-500">{screen.caption}</p>
             </div>
           ))}

@@ -3,6 +3,8 @@ import { CalendarDays, Download, Expand, History, LayoutGrid } from 'lucide-reac
 import SectionHeading from './ui/SectionHeading';
 import PhotoTile, { type SceneKind } from './ui/PhotoTile';
 import ScreenshotLightbox from './ui/ScreenshotLightbox';
+import TiltCard from './ui/TiltCard';
+import Reveal from './ui/Reveal';
 import { BRAND } from '../config/site';
 
 const PRESETS = [
@@ -101,21 +103,24 @@ export default function InteractivePdfPreview() {
         src={BRAND.backgrounds.heroTower}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-[0.07] grayscale select-none"
+        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-[0.13] grayscale select-none"
         loading="lazy"
       />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-brand-50/90 via-brand-50/65 to-brand-50" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-brand-50/88 via-brand-50/55 to-brand-50/95" aria-hidden="true" />
       <div className="container-page relative">
-        <SectionHeading
-          id="pdf-heading"
-          eyebrow="Automated Close-Out PDF Engine"
-          title="Client-ready COP PDFs, laid out exactly how your client wants them"
-          description="Pick a photo grid, choose All Days or a Specific Day, and watch the page reorganize. Preview the full document in-browser before exporting."
-        />
+        <Reveal>
+          <SectionHeading
+            id="pdf-heading"
+            eyebrow="Automated Close-Out PDF Engine"
+            title="Client-ready COP PDFs, laid out exactly how your client wants them"
+            description="Pick a photo grid, choose All Days or a Specific Day, and watch the page reorganize. Preview the full document in-browser before exporting."
+          />
+        </Reveal>
 
         <div className="mt-14 grid items-start gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
           {/* Controls */}
-          <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+          <Reveal delay={80}>
+            <div className="glass-light space-y-6 rounded-2xl p-5 sm:p-7">
             <div>
               <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-900">
                 <LayoutGrid className="h-4 w-4 text-brand-600" aria-hidden="true" /> Photo grid (Columns × Rows)
@@ -221,15 +226,26 @@ export default function InteractivePdfPreview() {
                 </ul>
               </div>
             )}
-          </div>
+            </div>
+          </Reveal>
 
-          {/* Live mini PDF page */}
-          <div className="relative mx-auto w-full max-w-[440px]">
-            <div className="absolute inset-x-6 -bottom-3 top-3 rounded-lg bg-slate-300/50" aria-hidden="true" />
-            <figure
-              className="relative flex aspect-[8.5/11] flex-col rounded-lg bg-white p-[5%] shadow-2xl shadow-slate-900/15 ring-1 ring-slate-200"
-              aria-label={`Close-Out PDF page preview: ${scopeLabel}, ${cols} by ${rows} grid, ${framing} framing, page ${current + 1} of ${pages}`}
-            >
+          {/* Live 3D-tilting mini PDF page */}
+          <Reveal delay={160} className="relative mx-auto w-full max-w-[440px]">
+            <TiltCard maxTilt={8} lift={12} glare="light" className="rounded-xl">
+              <div
+                className="pointer-events-none absolute inset-x-4 -bottom-3 top-3 rounded-xl bg-white/60 shadow-lg ring-1 ring-slate-200/80 backdrop-blur-xs"
+                style={{ transform: 'translateZ(-18px)' }}
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none absolute inset-x-8 -bottom-5 top-5 rounded-xl bg-white/40 ring-1 ring-slate-200/60"
+                style={{ transform: 'translateZ(-34px)' }}
+                aria-hidden="true"
+              />
+              <figure
+                className="relative flex aspect-[8.5/11] flex-col rounded-xl bg-white p-[5%] shadow-2xl shadow-brand-900/20 ring-1 ring-slate-200"
+                aria-label={`Close-Out PDF page preview: ${scopeLabel}, ${cols} by ${rows} grid, ${framing} framing, page ${current + 1} of ${pages}`}
+              >
               {/* Header */}
               <div className={`flex items-center justify-between rounded px-2.5 py-1.5 ${isAbound ? 'bg-brand-600 text-white' : 'bg-slate-800 text-white'}`}>
                 {isAbound ? (
@@ -278,10 +294,11 @@ export default function InteractivePdfPreview() {
                   Page {current + 1} of {pages}
                 </span>
               </div>
-            </figure>
+              </figure>
+            </TiltCard>
 
             {pages > 1 && (
-              <div className="relative mt-6 flex items-center justify-center gap-2">
+              <div className="relative mt-7 flex items-center justify-center gap-2">
                 {Array.from({ length: pages }, (_, i) => (
                   <button
                     key={i}
@@ -289,8 +306,8 @@ export default function InteractivePdfPreview() {
                     onClick={() => setPage(i)}
                     aria-label={`View page ${i + 1}`}
                     aria-current={i === current ? 'page' : undefined}
-                    className={`h-8 min-w-8 rounded-lg px-2 text-xs font-semibold ${
-                      i === current ? 'bg-brand-600 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:text-brand-700'
+                    className={`h-8 min-w-8 rounded-lg px-2 text-xs font-semibold transition-all ${
+                      i === current ? 'bg-brand-600 text-white shadow-sm' : 'glass-light text-slate-600 hover:text-brand-700'
                     }`}
                   >
                     {i + 1}
@@ -298,7 +315,7 @@ export default function InteractivePdfPreview() {
                 ))}
               </div>
             )}
-          </div>
+          </Reveal>
         </div>
       </div>
       <ScreenshotLightbox

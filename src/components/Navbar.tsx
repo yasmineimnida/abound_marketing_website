@@ -58,11 +58,18 @@ export default function Navbar({ onHome }: { onHome: boolean }) {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-colors duration-200 ${
-        scrolled ? 'border-slate-200 bg-white/90 shadow-[0_1px_12px_rgba(15,23,42,0.05)] backdrop-blur-md' : 'border-transparent bg-white'
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        scrolled ? 'px-3 pt-2.5 sm:px-5' : 'px-0 pt-0'
       }`}
     >
-      <nav aria-label="Primary" className="container-page flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
+      <nav
+        aria-label="Primary"
+        className={`mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 transition-all duration-300 sm:px-6 lg:h-[4.5rem] lg:px-8 ${
+          scrolled
+            ? 'rounded-2xl border border-slate-200/80 bg-white/80 shadow-[0_12px_36px_-12px_rgba(0,46,22,0.14)] backdrop-blur-xl'
+            : 'border-b border-slate-200/60 bg-white/95 backdrop-blur-md'
+        }`}
+      >
         <a href={onHome ? '#top' : '/'} className="shrink-0 rounded-lg" aria-label={`${SITE.productName} home`}>
           <Logo />
         </a>

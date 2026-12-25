@@ -1,5 +1,7 @@
 import { ClipboardCheck, HardHat, Receipt, Users, type LucideIcon } from 'lucide-react';
 import SectionHeading from './ui/SectionHeading';
+import TiltCard from './ui/TiltCard';
+import Reveal from './ui/Reveal';
 import { BRAND } from '../config/site';
 
 const roles: { icon: LucideIcon; role: string; summary: string; benefits: string[] }[] = [
@@ -36,38 +38,48 @@ export default function RoleBenefits() {
         src={BRAND.backgrounds.infraTower}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-[0.05] grayscale select-none"
+        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-[0.11] grayscale select-none"
         loading="lazy"
       />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-sage via-sage/65 to-sage" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-sage via-sage/55 to-sage" aria-hidden="true" />
 
       <div className="container-page">
-        <SectionHeading
-          id="teams-heading"
-          eyebrow="Built for Every Role"
-          title="Everyone works from the same source of truth"
-          description="Role-based dashboards for Admins, Managers, Engineers, and Field Workers—each seeing what they need, nothing they don’t."
-        />
+        <Reveal>
+          <SectionHeading
+            id="teams-heading"
+            eyebrow="Built for Every Role"
+            title="Everyone works from the same source of truth"
+            description="Role-based dashboards for Admins, Managers, Engineers, and Field Workers—each seeing what they need, nothing they don’t."
+          />
+        </Reveal>
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {roles.map(({ icon: Icon, role, summary, benefits }) => (
-            <article
-              key={role}
-              className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md"
-            >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100 transition-colors group-hover:bg-brand-600 group-hover:text-white">
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <h3 className="mt-5 text-base font-semibold text-slate-900">{role}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{summary}</p>
-              <ul className="mt-5 space-y-2 border-t border-slate-100 pt-4">
-                {benefits.map((b) => (
-                  <li key={b} className="flex gap-2 text-[13px] text-slate-700">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600" aria-hidden="true" />
-                    {b}
-                  </li>
-                ))}
-              </ul>
-            </article>
+          {roles.map(({ icon: Icon, role, summary, benefits }, idx) => (
+            <Reveal key={role} delay={idx * 75} className="h-full">
+              <TiltCard
+                as="article"
+                maxTilt={7}
+                lift={10}
+                glare="light"
+                className="glass-light group flex h-full flex-col rounded-2xl p-6 hover:border-brand-200"
+              >
+                <span
+                  className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100 transition-all duration-200 group-hover:bg-brand-600 group-hover:text-white group-hover:shadow-md group-hover:shadow-brand-600/25"
+                  style={{ transform: 'translateZ(18px)' }}
+                >
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-base font-semibold text-slate-900">{role}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{summary}</p>
+                <ul className="mt-5 space-y-2 border-t border-slate-200/60 pt-4">
+                  {benefits.map((b) => (
+                    <li key={b} className="flex gap-2 text-[13px] text-slate-700">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600" aria-hidden="true" />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+              </TiltCard>
+            </Reveal>
           ))}
         </div>
       </div>

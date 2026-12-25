@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import SectionHeading from './ui/SectionHeading';
+import Reveal from './ui/Reveal';
 import { SITE } from '../config/site';
 
 const FAQS = [
@@ -44,7 +45,7 @@ export default function FaqSection() {
   return (
     <section id="faq" aria-labelledby="faq-heading" className="bg-white py-20 sm:py-24">
       <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div>
+        <Reveal>
           <SectionHeading
             id="faq-heading"
             align="left"
@@ -55,9 +56,10 @@ export default function FaqSection() {
           <a href="#demo" className="mt-6 inline-flex text-sm font-semibold text-brand-700 hover:underline">
             Talk to our team →
           </a>
-        </div>
+        </Reveal>
 
-        <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+        <Reveal delay={100}>
+          <div className="glass-light divide-y divide-slate-200/80 rounded-2xl border border-slate-200/80">
           {FAQS.map((f, i) => {
             const isOpen = open === i;
             return (
@@ -92,7 +94,8 @@ export default function FaqSection() {
               </div>
             );
           })}
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,4 +1,6 @@
 import { Cloud, Database, KeyRound, ShieldCheck, WifiOff, type LucideIcon } from 'lucide-react';
+import TiltCard from './ui/TiltCard';
+import Reveal from './ui/Reveal';
 import { BRAND } from '../config/site';
 
 const items: { icon: LucideIcon; title: string; body: string }[] = [
@@ -20,35 +22,48 @@ export default function SecurityStrip() {
         loading="lazy"
       />
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-brand-900/92 via-brand-800/86 to-brand-900/94"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-brand-900/86 via-brand-800/74 to-brand-900/88"
         aria-hidden="true"
       />
 
       <div className="container-page relative">
-        <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-          <div className="max-w-xl">
-            <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-400">
-              <span className="h-px w-5 bg-gold-400" aria-hidden="true" />
-              Security &amp; Cloud Reliability
+        <Reveal>
+          <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-xl">
+              <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-400">
+                <span className="h-px w-5 bg-gold-400" aria-hidden="true" />
+                Security &amp; Cloud Reliability
+              </p>
+              <h2 id="security-heading" className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                Enterprise-grade foundations for field data
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-brand-100">
+              Built so the office and field always see the same, permissioned data—whether crews are online or not.
             </p>
-            <h2 id="security-heading" className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Enterprise-grade foundations for field data
-            </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-brand-100">
-            Built so the office and field always see the same, permissioned data—whether crews are online or not.
-          </p>
-        </div>
+        </Reveal>
 
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {items.map(({ icon: Icon, title, body }) => (
-            <li
-              key={title}
-              className="rounded-2xl border border-white/15 bg-brand-900/65 p-5 backdrop-blur-sm transition-colors hover:border-gold-400/40"
-            >
-              <Icon className="h-6 w-6 text-gold-400" aria-hidden="true" />
-              <h3 className="mt-4 text-sm font-semibold text-white">{title}</h3>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-brand-100">{body}</p>
+          {items.map(({ icon: Icon, title, body }, idx) => (
+            <li key={title} className="h-full">
+              <Reveal delay={idx * 65} className="h-full">
+                <TiltCard
+                  maxTilt={7}
+                  lift={10}
+                  glare="dark"
+                  className="glass-dark h-full rounded-2xl p-5 hover:border-gold-400/45"
+                >
+                  <span
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/15"
+                    style={{ transform: 'translateZ(16px)' }}
+                  >
+                    <Icon className="h-5 w-5 text-gold-400" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4 text-sm font-semibold text-white">{title}</h3>
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-brand-100">{body}</p>
+                </TiltCard>
+              </Reveal>
             </li>
           ))}
         </ul>
