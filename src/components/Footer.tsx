@@ -67,7 +67,7 @@ export default function Footer() {
             </p>
             <a
               href={resolveHref(SITE.appLoginUrl)}
-              className="glass-dark mt-6 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-white/30"
+              className="glass-dark mt-6 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-white/30"
             >
               <LogIn className="h-4 w-4" aria-hidden="true" /> App Sign-In
             </a>

@@ -303,7 +303,7 @@ export default function DemoSection() {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-brand-400 to-brand-500 px-6 py-4 text-xs font-bold uppercase tracking-[0.1em] text-midnight shadow-[0_14px_34px_-8px_rgba(0,208,104,0.55)] transition-all hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-wait disabled:opacity-80"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-brand-400 to-brand-500 px-6 py-4 text-xs font-bold uppercase tracking-[0.1em] text-midnight shadow-[0_14px_34px_-8px_rgba(0,208,104,0.55)] transition-colors hover:brightness-110 disabled:cursor-wait disabled:opacity-80"
                 >
                   {status === 'submitting' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                   {status === 'submitting' ? 'Sending…' : 'Schedule My Demo'}

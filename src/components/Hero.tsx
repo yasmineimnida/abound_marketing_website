@@ -53,14 +53,14 @@ export default function Hero() {
           <div className="mt-9 flex flex-col gap-3.5 sm:flex-row">
             <a
               href="#demo"
-              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-brand-400 to-brand-500 px-7 py-4 text-xs font-bold uppercase tracking-[0.1em] text-midnight shadow-[0_14px_36px_-8px_rgba(0,208,104,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110"
+              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-brand-400 to-brand-500 px-7 py-4 text-xs font-bold uppercase tracking-[0.1em] text-midnight shadow-[0_14px_36px_-8px_rgba(0,208,104,0.6)] transition-colors duration-200 hover:brightness-110"
             >
               Schedule a Demo
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href="#features"
-              className="glass-dark inline-flex items-center justify-center gap-2 rounded-lg px-6 py-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-400/60"
+              className="glass-dark inline-flex items-center justify-center gap-2 rounded-lg px-6 py-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors duration-200 hover:border-brand-400/60"
             >
               <PlayCircle className="h-4 w-4 text-brand-400" aria-hidden="true" />
               See How It Works

@@ -53,7 +53,7 @@ export default function PipelinePreview() {
             alt={alt}
             width={2880}
             height={1800}
-            className="block h-auto w-full transition-transform duration-300 group-hover:scale-[1.01]"
+            className="block h-auto w-full"
             loading="lazy"
           />
         </button>

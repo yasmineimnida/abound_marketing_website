@@ -222,7 +222,7 @@ export default function InteractivePdfPreview() {
                 <button
                   type="button"
                   onClick={exportDemo}
-                  className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-brand-400 to-brand-500 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-midnight shadow-[0_10px_28px_-6px_rgba(0,208,104,0.5)] transition-all hover:-translate-y-0.5 hover:brightness-110"
+                  className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-brand-400 to-brand-500 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-midnight shadow-[0_10px_28px_-6px_rgba(0,208,104,0.5)] transition-colors hover:brightness-110"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" /> Export COP (demo)
                 </button>

@@ -78,7 +78,7 @@ export default function CloseoutPreview() {
             alt={current.alt}
             width={2880}
             height={1800}
-            className="block h-auto w-full animate-fade-in transition-transform duration-300 group-hover:scale-[1.01]"
+            className="block h-auto w-full animate-fade-in"
             loading="lazy"
           />
         </button>

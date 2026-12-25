@@ -79,8 +79,7 @@ export default function RoleBenefits() {
                 className="glass-dark group flex h-full flex-col rounded-2xl p-6 hover:border-brand-400/55"
               >
                 <span
-                  className={`flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br shadow-lg transition-transform duration-200 group-hover:scale-105 ${iconGrad}`}
-                  style={{ transform: 'translateZ(20px)' }}
+                  className={`flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br shadow-lg ${iconGrad}`}
                 >
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
