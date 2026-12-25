@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { Check, Expand } from 'lucide-react';
+import { Check, Expand, Film, Image as ImageIcon } from 'lucide-react';
 import PreviewFrame from './PreviewFrame';
+import SectionVideo from '../ui/SectionVideo';
+import VideoModal from '../ui/VideoModal';
 import ScreenshotLightbox from '../ui/ScreenshotLightbox';
 import { BRAND } from '../../config/site';
 
@@ -18,45 +20,81 @@ const STAGES = [
 
 export default function PipelinePreview() {
   const [activeStage, setActiveStage] = useState(6);
+  const [view, setView] = useState<'video' | 'shot'>('video');
+  const [modalOpen, setModalOpen] = useState(false);
   const [zoomed, setZoomed] = useState(false);
 
   const alt =
     'Abarca Weekly Project Calendar displaying scheduled crews, End-of-Week Finished and Not Yet Finish status badges, and a Send via Outlook button';
   const caption =
-    'Live End-of-Week field status badges, automatic job rollover, and Outlook-ready weekly schedules.';
+    'Track every site across 9 standardized telecom stages, manage the Weekly Project Calendar, and send Outlook-ready schedules.';
 
   return (
     <>
       <PreviewFrame
         header={
           <>
-            <span className="text-xs font-semibold text-white">Weekly Project Calendar</span>
-            <button
-              type="button"
-              onClick={() => setZoomed(true)}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 text-xs font-medium text-white transition-colors hover:border-brand-400/50 hover:text-brand-300"
-            >
-              <Expand className="h-3.5 w-3.5" aria-hidden="true" />
-              Expand
-            </button>
+            <div role="group" aria-label="Switch Pipeline preview" className="inline-flex rounded-lg bg-white/10 p-0.5">
+              <button
+                type="button"
+                aria-pressed={view === 'video'}
+                onClick={() => setView('video')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  view === 'video' ? 'bg-brand-400 text-midnight shadow-sm' : 'text-brand-100/80 hover:text-white'
+                }`}
+              >
+                <Film className="h-3.5 w-3.5" aria-hidden="true" />
+                Live Video
+              </button>
+              <button
+                type="button"
+                aria-pressed={view === 'shot'}
+                onClick={() => setView('shot')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  view === 'shot' ? 'bg-brand-400 text-midnight shadow-sm' : 'text-brand-100/80 hover:text-white'
+                }`}
+              >
+                <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                Calendar View
+              </button>
+            </div>
+            {view === 'shot' && (
+              <button
+                type="button"
+                onClick={() => setZoomed(true)}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 text-xs font-medium text-white transition-colors hover:border-brand-400/50 hover:text-brand-300"
+              >
+                <Expand className="h-3.5 w-3.5" aria-hidden="true" />
+                Expand
+              </button>
+            )}
           </>
         }
       >
-        <button
-          type="button"
-          onClick={() => setZoomed(true)}
-          aria-label="Inspect Weekly Project Calendar full screen"
-          className="group block w-full overflow-hidden rounded-xl border border-white/15 bg-midnight text-left"
-        >
-          <img
-            src={BRAND.screenshots.deploymentCalendar}
-            alt={alt}
-            width={2880}
-            height={1800}
-            className="block h-auto w-full"
-            loading="lazy"
+        {view === 'video' ? (
+          <SectionVideo
+            src={BRAND.videos.clips.pipelineCalendar}
+            poster={BRAND.screenshots.deploymentCalendar}
+            label="9-Stage Pipeline and Weekly Project Calendar Demo"
+            onExpand={() => setModalOpen(true)}
           />
-        </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setZoomed(true)}
+            aria-label="Inspect Weekly Project Calendar full screen"
+            className="block w-full overflow-hidden rounded-xl border border-white/15 bg-midnight text-left"
+          >
+            <img
+              src={BRAND.screenshots.deploymentCalendar}
+              alt={alt}
+              width={2880}
+              height={1800}
+              className="block h-auto w-full"
+              loading="lazy"
+            />
+          </button>
+        )}
 
         {/* Interactive 9-stage milestone strip in dark glass */}
         <div className="mt-4 rounded-xl border border-white/15 bg-white/[0.05] p-3.5">
@@ -97,6 +135,15 @@ export default function PipelinePreview() {
           </ol>
         </div>
       </PreviewFrame>
+
+      <VideoModal
+        open={modalOpen}
+        mp4Src={BRAND.videos.clips.pipelineCalendar}
+        poster={BRAND.screenshots.deploymentCalendar}
+        title="9-Stage Pipeline & Weekly Project Calendar"
+        caption={caption}
+        onClose={() => setModalOpen(false)}
+      />
 
       <ScreenshotLightbox
         src={zoomed ? BRAND.screenshots.deploymentCalendar : null}

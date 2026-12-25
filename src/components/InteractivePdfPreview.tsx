@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { CalendarDays, Download, Expand, History, LayoutGrid } from 'lucide-react';
+import { CalendarDays, Download, Expand, History, LayoutGrid, PlayCircle } from 'lucide-react';
 import SectionHeading from './ui/SectionHeading';
 import PhotoTile, { type CopPhotoKey } from './ui/PhotoTile';
 import ScreenshotLightbox from './ui/ScreenshotLightbox';
+import VideoModal from './ui/VideoModal';
 import TiltCard from './ui/TiltCard';
 import Reveal from './ui/Reveal';
 import SignalWaves from './ui/SignalWaves';
@@ -86,6 +87,7 @@ export default function InteractivePdfPreview() {
   const [page, setPage] = useState(0);
   const [history, setHistory] = useState<string[]>([]);
   const [showExportShot, setShowExportShot] = useState(false);
+  const [showExportVideo, setShowExportVideo] = useState(false);
 
   const { cols, rows } = PRESETS[presetIdx];
   const perPage = cols * rows;
@@ -228,10 +230,17 @@ export default function InteractivePdfPreview() {
                 </button>
                 <button
                   type="button"
+                  onClick={() => setShowExportVideo(true)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-brand-400/40 bg-brand-400/15 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-brand-300 transition-colors hover:bg-brand-400/25"
+                >
+                  <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" /> Watch Live Export
+                </button>
+                <button
+                  type="button"
                   onClick={() => setShowExportShot(true)}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-white transition-colors hover:border-brand-400/60 hover:bg-white/15"
                 >
-                  <Expand className="h-3.5 w-3.5" aria-hidden="true" /> View real Export dialog
+                  <Expand className="h-3.5 w-3.5" aria-hidden="true" /> Export Dialog
                 </button>
               </div>
 
@@ -347,6 +356,14 @@ export default function InteractivePdfPreview() {
           </Reveal>
         </div>
       </div>
+      <VideoModal
+        open={showExportVideo}
+        mp4Src={BRAND.videos.clips.copPdfEngine}
+        poster={BRAND.screenshots.pdfExportPreview}
+        title="Automated Close-Out Package (COP) PDF Engine — Live Demo"
+        caption="Select Abound or Client Standard templates, Fit/Fill framing, Export by Day, 2×4 grids, and inspect the full in-browser preview."
+        onClose={() => setShowExportVideo(false)}
+      />
       <ScreenshotLightbox
         src={showExportShot ? BRAND.screenshots.pdfExportPreview : null}
         alt="Abarca Export Close-Out Package dialog showing PDF layout templates, Fit vs Fill sizing, Export Day selector, and 2×4 photo grid organization"

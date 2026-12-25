@@ -62,6 +62,18 @@ export const BRAND = {
     towerOverview: '/brand/cop/tower-overview.jpg',
     microwaveArray: '/brand/cop/microwave-array.jpg',
   },
+  videos: {
+    fullMp4: '/brand/video/abarca-product-demo.mp4',
+    fullWebm: '/brand/video/abarca-product-demo.webm',
+    poster: '/brand/video/abarca-demo-poster.jpg',
+    clips: {
+      pipelineCalendar: '/brand/video/clip-pipeline-calendar.mp4',
+      closeoutBuilder: '/brand/video/clip-closeout-builder.mp4',
+      mobileApp: '/brand/video/clip-mobile-app.mp4',
+      copPdfEngine: '/brand/video/clip-cop-pdf-engine.mp4',
+      invoicing: '/brand/video/clip-invoicing.mp4',
+    },
+  },
 } as const;
 
 export const FLAGS = {
