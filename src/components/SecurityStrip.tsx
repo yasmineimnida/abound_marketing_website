@@ -14,19 +14,23 @@ const items: { icon: LucideIcon; title: string; body: string }[] = [
 
 export default function SecurityStrip() {
   return (
-    <section aria-labelledby="security-heading" className="relative isolate overflow-hidden bg-midnight py-20 sm:py-28">
+    <section aria-labelledby="security-heading" className="relative isolate overflow-x-clip bg-midnight py-20 sm:py-28">
       <img
         src={BRAND.backgrounds.infraTower}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-30 h-full w-full object-cover object-left opacity-40 select-none"
+        className="photo-fade-y pointer-events-none absolute inset-0 -z-30 h-full w-full object-cover object-left opacity-45 select-none"
         loading="lazy"
       />
       <div
-        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-r from-midnight/90 via-midnight/75 to-midnight/92"
+        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-b from-midnight via-midnight/65 to-midnight"
         aria-hidden="true"
       />
-      <SignalWaves className="absolute inset-x-0 bottom-0 -z-10 h-52 w-full opacity-75" />
+      <div
+        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-r from-midnight/80 via-transparent to-midnight/85"
+        aria-hidden="true"
+      />
+      <SignalWaves className="wave-fade absolute inset-x-0 bottom-6 -z-10 h-52 w-full opacity-75" />
 
       <div className="container-page relative">
         <Reveal>

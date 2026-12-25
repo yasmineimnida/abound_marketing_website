@@ -125,15 +125,20 @@ export default function FeatureShowcase() {
       id="features"
       ref={sectionRef}
       aria-labelledby="features-heading"
-      className="relative isolate overflow-hidden bg-gradient-to-br from-[#061f14] via-[#0a2f1e] to-midnight py-20 sm:py-28"
+      className="relative isolate overflow-x-clip bg-midnight py-20 sm:py-28"
     >
+      {/* Smooth mid-section emerald wash — exact #04150d at top and bottom for zero seam */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-28 top-16 -z-10 h-96 w-96 rounded-full bg-brand-400/20 blur-3xl"
+        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-b from-midnight via-[#092a1b]/85 to-midnight"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-12 -z-10 h-80 w-80 rounded-full bg-gold-400/15 blur-3xl"
+        className="pointer-events-none absolute right-12 top-1/3 -z-10 h-[28rem] w-[28rem] rounded-full bg-brand-400/16 blur-[130px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-12 bottom-1/4 -z-10 h-[22rem] w-[22rem] rounded-full bg-gold-400/12 blur-[120px]"
       />
       <div className="container-page relative">
         <Reveal>

@@ -6,25 +6,29 @@ import { BRAND } from '../config/site';
 export default function Hero() {
   return (
     <section id="top" aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-midnight">
-      {/* Subtle sunlit 5G tower atmosphere behind the midnight canvas */}
+      {/* Subtle sunlit 5G tower atmosphere smoothly dissolved at bottom edge */}
       <img
         src={BRAND.backgrounds.heroTower}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-30 h-full w-full object-cover object-right opacity-35 select-none"
+        className="photo-fade-bottom pointer-events-none absolute inset-0 -z-30 h-full w-full object-cover object-right opacity-45 select-none"
         fetchPriority="high"
       />
       <div
-        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-r from-midnight via-midnight/90 to-midnight/55"
+        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-r from-midnight via-midnight/85 to-midnight/45"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-44 bg-gradient-to-t from-midnight via-midnight/70 to-transparent"
         aria-hidden="true"
       />
       {/* Vibrant emerald radial glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-0 -z-20 h-[28rem] w-[28rem] rounded-full bg-brand-400/20 blur-3xl"
+        className="pointer-events-none absolute -left-32 top-8 -z-20 h-[26rem] w-[26rem] rounded-full bg-brand-400/20 blur-[110px]"
       />
-      {/* Pathwave-style sweeping 3D contour signal waves */}
-      <SignalWaves className="absolute inset-x-0 bottom-0 -z-10 h-64 w-full opacity-90 sm:h-80" />
+      {/* Pathwave-style sweeping 3D contour signal waves, feathered at bottom */}
+      <SignalWaves className="wave-fade absolute inset-x-0 bottom-4 -z-10 h-64 w-full opacity-85 sm:h-80" />
 
       <div className="container-page grid items-center gap-12 pb-20 pt-12 sm:pt-16 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 lg:pb-28 lg:pt-20">
         <div className="max-w-xl animate-fade-in">

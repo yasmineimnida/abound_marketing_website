@@ -140,19 +140,23 @@ export default function DemoSection() {
   });
 
   return (
-    <section id="demo" aria-labelledby="demo-heading" className="relative isolate overflow-hidden bg-midnight py-20 sm:py-28">
+    <section id="demo" aria-labelledby="demo-heading" className="relative isolate overflow-x-clip bg-midnight py-20 sm:py-28">
       <img
         src={BRAND.backgrounds.heroTower}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-30 h-full w-full object-cover object-right opacity-40 select-none"
+        className="photo-fade-y pointer-events-none absolute inset-0 -z-30 h-full w-full object-cover object-right opacity-45 select-none"
         loading="lazy"
       />
       <div
-        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-r from-midnight/92 via-midnight/78 to-midnight/62"
+        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-b from-midnight via-midnight/62 to-midnight"
         aria-hidden="true"
       />
-      <SignalWaves className="absolute inset-x-0 bottom-0 -z-10 h-60 w-full opacity-80" flip />
+      <div
+        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-r from-midnight/90 via-midnight/65 to-transparent"
+        aria-hidden="true"
+      />
+      <SignalWaves className="wave-fade absolute inset-x-0 bottom-6 -z-10 h-60 w-full opacity-80" flip />
       <div className="container-page relative grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         {/* Left: value + contact */}
         <Reveal className="text-white">

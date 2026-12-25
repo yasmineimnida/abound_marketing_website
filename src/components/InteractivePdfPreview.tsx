@@ -101,19 +101,19 @@ export default function InteractivePdfPreview() {
     setHistory((h) => [`${scopeLabel} · ${cols}×${rows} · ${framing === 'fit' ? 'Fit' : 'Fill'} · ${pages} pg`, ...h].slice(0, 3));
 
   return (
-    <section id="closeout-pdf" aria-labelledby="pdf-heading" className="relative isolate overflow-hidden bg-midnight py-20 sm:py-28">
+    <section id="closeout-pdf" aria-labelledby="pdf-heading" className="relative isolate overflow-x-clip bg-midnight py-20 sm:py-28">
       <img
         src={BRAND.backgrounds.heroTower}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-30 h-full w-full object-cover object-center opacity-40 select-none"
+        className="photo-fade-y pointer-events-none absolute inset-0 -z-30 h-full w-full object-cover object-center opacity-42 select-none"
         loading="lazy"
       />
       <div
-        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-br from-midnight/90 via-midnight/76 to-brand-900/72"
+        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-b from-midnight via-midnight/68 to-midnight"
         aria-hidden="true"
       />
-      <SignalWaves className="absolute inset-x-0 bottom-0 -z-10 h-56 w-full opacity-75" flip />
+      <SignalWaves className="wave-fade absolute inset-x-0 bottom-6 -z-10 h-56 w-full opacity-75" flip />
       <div className="container-page relative">
         <Reveal>
           <SectionHeading

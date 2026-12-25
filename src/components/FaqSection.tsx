@@ -46,8 +46,16 @@ export default function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative isolate overflow-hidden bg-gradient-to-b from-midnight via-midnight-soft to-midnight py-20 sm:py-28"
+      className="relative isolate overflow-x-clip bg-midnight py-20 sm:py-28"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-b from-midnight via-[#072115]/70 to-midnight"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-1/4 top-1/2 -z-10 h-[24rem] w-[28rem] -translate-y-1/2 rounded-full bg-brand-400/10 blur-[120px]"
+      />
       <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <Reveal>
           <SectionHeading

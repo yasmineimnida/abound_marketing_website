@@ -39,18 +39,21 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative isolate overflow-hidden border-t border-white/10 bg-[#030f0a] text-slate-300">
+    <footer className="relative isolate overflow-x-clip bg-midnight text-brand-100/80">
       <img
         src={BRAND.backgrounds.infraTower}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-15 select-none"
+        className="photo-fade-top pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-18 select-none"
         loading="lazy"
       />
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#030f0a]/92 via-[#030f0a]/96 to-[#030f0a]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-midnight via-midnight/90 to-[#020c07]"
         aria-hidden="true"
       />
+      <div className="container-page relative">
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-brand-400/25 to-transparent" aria-hidden="true" />
+      </div>
       <div className="container-page relative py-16">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div className="max-w-sm">

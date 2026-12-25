@@ -58,11 +58,15 @@ export default function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="how-heading"
-      className="relative isolate overflow-hidden bg-gradient-to-b from-midnight via-[#082417] to-midnight py-20 sm:py-28"
+      className="relative isolate overflow-x-clip bg-midnight py-20 sm:py-28"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-96 w-[44rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-brand-400/15 via-gold-400/12 to-brand-400/15 blur-3xl"
+        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-b from-midnight via-[#072216]/75 to-midnight"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[24rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-brand-400/14 via-gold-400/10 to-brand-400/14 blur-[120px]"
       />
       <div className="container-page relative">
         <Reveal>

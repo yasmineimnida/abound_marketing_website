@@ -40,17 +40,17 @@ export default function RoleBenefits() {
     <section
       id="teams"
       aria-labelledby="teams-heading"
-      className="relative isolate overflow-hidden bg-gradient-to-br from-[#072216] via-[#0a2d1d] to-midnight py-20 sm:py-28"
+      className="relative isolate overflow-x-clip bg-midnight py-20 sm:py-28"
     >
       <img
         src={BRAND.backgrounds.heroTower}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-20 select-none"
+        className="photo-fade-y pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-25 select-none"
         loading="lazy"
       />
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-midnight/85 via-[#072216]/75 to-midnight/92"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-midnight via-[#072216]/65 to-midnight"
         aria-hidden="true"
       />
 

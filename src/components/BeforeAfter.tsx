@@ -31,15 +31,16 @@ export default function BeforeAfter() {
   return (
     <section
       aria-labelledby="switch-heading"
-      className="relative isolate overflow-hidden bg-gradient-to-b from-midnight via-midnight-soft to-midnight py-20 sm:py-28"
+      className="relative isolate overflow-x-clip bg-midnight py-20 sm:py-28"
     >
+      {/* Centered soft ambient depth — dissolves completely before section edges */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-16 -z-10 h-80 w-80 rounded-full bg-brand-400/15 blur-3xl"
+        className="pointer-events-none absolute left-1/4 top-1/2 -z-10 h-[26rem] w-[26rem] -translate-y-1/2 rounded-full bg-brand-500/14 blur-[120px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-12 -z-10 h-80 w-80 rounded-full bg-gold-400/15 blur-3xl"
+        className="pointer-events-none absolute right-1/4 top-1/2 -z-10 h-[22rem] w-[22rem] -translate-y-1/2 rounded-full bg-gold-400/12 blur-[120px]"
       />
 
       <div className="container-page">
