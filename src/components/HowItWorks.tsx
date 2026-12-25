@@ -1,4 +1,4 @@
-import { Camera, FileDown, Settings2, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Camera, FileDown, Settings2, type LucideIcon } from 'lucide-react';
 import SectionHeading from './ui/SectionHeading';
 import TiltCard from './ui/TiltCard';
 import Reveal from './ui/Reveal';
@@ -83,11 +83,7 @@ export default function HowItWorks() {
           />
         </Reveal>
 
-        <ol className="relative mt-14 grid gap-6 lg:grid-cols-3 lg:gap-8">
-          <div
-            className="absolute left-[14%] right-[14%] top-11 hidden h-0.5 bg-gradient-to-r from-brand-400/70 via-teal-300/70 to-gold-400/70 lg:block"
-            aria-hidden="true"
-          />
+        <ol className="relative mt-14 grid gap-6 lg:grid-cols-3 lg:gap-10">
           {steps.map(({ n, icon: Icon, title, body, points, accent, iconBg }, idx) => (
             <li key={n} className="relative">
               <Reveal delay={idx * 90} className="h-full">
@@ -95,7 +91,7 @@ export default function HowItWorks() {
                   maxTilt={6}
                   lift={10}
                   glare="dark"
-                  className="glass-dark h-full overflow-hidden rounded-2xl p-6 sm:p-7 hover:border-brand-400/50"
+                  className="glass-dark h-full overflow-hidden rounded-2xl p-6 hover:border-brand-400/50 sm:p-7"
                 >
                   <span className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${accent}`} aria-hidden="true" />
                   <div className="flex items-center gap-4 pt-1" style={{ transform: 'translateZ(20px)' }}>
@@ -118,6 +114,14 @@ export default function HowItWorks() {
                   </ul>
                 </TiltCard>
               </Reveal>
+              {idx < steps.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-8 top-1/2 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full border border-brand-400/30 bg-midnight text-brand-400 lg:flex"
+                >
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              )}
             </li>
           ))}
         </ol>
