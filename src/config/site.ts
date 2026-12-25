@@ -40,6 +40,10 @@ export const BRAND = {
   logoWhiteSrc: '/brand/abarcawhite.png',
   aboundGroupLogoSrc: '/brand/abound-group-logo.png',
   appIconSrc: '/brand/app-icon.png',
+  backgrounds: {
+    heroTower: '/brand/bg-hero-tower.jpg',
+    infraTower: '/brand/bg-infra-tower.jpg',
+  },
   screenshots: {
     closeoutBuilder: '/brand/screenshots/closeout-builder.png',
     pdfExportPreview: '/brand/screenshots/pdf-export-preview.png',

@@ -10,25 +10,25 @@ export default function InvoicingPreview() {
   const alt =
     'Abarca Invoice Status Tracker dashboard showing total tracked invoices, sent/paid/overdue summary cards, status filters, and email reminder tracking';
   const caption =
-    'Invoice Status Tracker — Monitor billing lifecycles, payment settlements, email delivery status, and automated client & subcontractor reminders.';
+    'Track billing lifecycles, payment settlements, email delivery status, and automated client & subcontractor reminders.';
 
   return (
     <>
-      <PreviewFrame title="Invoice Status Tracker & Billing" badge="Live app view">
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <p className="text-xs font-medium text-slate-600">
-            Invoice Generator, Invoice Tracker, Subcontractor Billing &amp; Reports
-          </p>
-          <button
-            type="button"
-            onClick={() => setZoomed(true)}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-brand-300 hover:text-brand-700"
-          >
-            <Expand className="h-3.5 w-3.5" aria-hidden="true" />
-            Expand
-          </button>
-        </div>
-
+      <PreviewFrame
+        header={
+          <>
+            <span className="text-xs font-semibold text-slate-700">Invoice Status Tracker</span>
+            <button
+              type="button"
+              onClick={() => setZoomed(true)}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-brand-300 hover:text-brand-700"
+            >
+              <Expand className="h-3.5 w-3.5" aria-hidden="true" />
+              Expand
+            </button>
+          </>
+        }
+      >
         <button
           type="button"
           onClick={() => setZoomed(true)}

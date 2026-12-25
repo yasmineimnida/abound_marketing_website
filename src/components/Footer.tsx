@@ -1,6 +1,6 @@
 import { LogIn } from 'lucide-react';
 import Logo, { AboundGroupBadge } from './ui/Logo';
-import { SITE, isPlaceholder, resolveHref } from '../config/site';
+import { BRAND, SITE, isPlaceholder, resolveHref } from '../config/site';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -39,8 +39,18 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative overflow-hidden bg-brand-900 text-brand-100">
-      <div className="dot-grid absolute inset-0 opacity-15" aria-hidden="true" />
+    <footer className="relative isolate overflow-hidden border-t border-white/10 bg-brand-900 text-brand-100">
+      <img
+        src={BRAND.backgrounds.infraTower}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-15 select-none"
+        loading="lazy"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-brand-900/90 via-brand-900/95 to-brand-900"
+        aria-hidden="true"
+      />
       <div className="container-page relative py-16">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div className="max-w-sm">

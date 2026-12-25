@@ -84,7 +84,6 @@ export default function Navbar({ onHome }: { onHome: boolean }) {
           <a
             href={loginHref}
             className="hidden items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:text-brand-700 sm:inline-flex"
-            data-placeholder="[APP_LOGIN_URL]"
           >
             <LogIn className="h-4 w-4" aria-hidden="true" />
             Sign In

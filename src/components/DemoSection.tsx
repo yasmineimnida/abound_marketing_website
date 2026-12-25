@@ -1,6 +1,6 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { CircleAlert, CircleCheck, Loader2, Mail, MapPin, Phone } from 'lucide-react';
-import { SITE, isPlaceholder } from '../config/site';
+import { BRAND, SITE, isPlaceholder } from '../config/site';
 
 const ROLES = [
   'Owner / Executive',
@@ -132,12 +132,25 @@ export default function DemoSection() {
   });
 
   return (
-    <section id="demo" aria-labelledby="demo-heading" className="relative overflow-hidden bg-gradient-to-br from-brand-600 via-brand-700 to-brand-800 py-20 sm:py-28">
-      <div className="dot-grid absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_left,black_10%,transparent_65%)]" aria-hidden="true" />
+    <section id="demo" aria-labelledby="demo-heading" className="relative isolate overflow-hidden bg-brand-900 py-20 sm:py-24">
+      <img
+        src={BRAND.backgrounds.heroTower}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-right select-none"
+        loading="lazy"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-brand-900/95 via-brand-900/86 to-brand-800/78"
+        aria-hidden="true"
+      />
       <div className="container-page relative grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         {/* Left: value + contact */}
         <div className="text-white">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-400">Book a Demo</p>
+          <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-400">
+            <span className="h-px w-5 bg-gold-400" aria-hidden="true" />
+            Book a Demo
+          </p>
           <h2 id="demo-heading" className="mt-3 text-3xl font-semibold tracking-tight text-white text-balance sm:text-4xl">
             See your close-out workflow running in Abarca
           </h2>

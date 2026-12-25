@@ -23,25 +23,25 @@ export default function PipelinePreview() {
   const alt =
     'Abarca Weekly Project Calendar displaying scheduled crews, End-of-Week Finished and Not Yet Finish status badges, and a Send via Outlook button';
   const caption =
-    'Weekly Project Calendar — Live End-of-Week field status badges, automatic job rollover, and one-click Outlook weekly schedules.';
+    'Live End-of-Week field status badges, automatic job rollover, and Outlook-ready weekly schedules.';
 
   return (
     <>
-      <PreviewFrame title="Weekly Project Calendar & 9-Stage Pipeline" badge="Live app view">
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <p className="text-xs font-medium text-slate-600">
-            Click any milestone below or expand the live calendar view
-          </p>
-          <button
-            type="button"
-            onClick={() => setZoomed(true)}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-brand-300 hover:text-brand-700"
-          >
-            <Expand className="h-3.5 w-3.5" aria-hidden="true" />
-            Expand
-          </button>
-        </div>
-
+      <PreviewFrame
+        header={
+          <>
+            <span className="text-xs font-semibold text-slate-700">Weekly Project Calendar</span>
+            <button
+              type="button"
+              onClick={() => setZoomed(true)}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-brand-300 hover:text-brand-700"
+            >
+              <Expand className="h-3.5 w-3.5" aria-hidden="true" />
+              Expand
+            </button>
+          </>
+        }
+      >
         <button
           type="button"
           onClick={() => setZoomed(true)}
@@ -59,7 +59,7 @@ export default function PipelinePreview() {
         </button>
 
         {/* Interactive 9-stage milestone strip */}
-        <div className="mt-4 rounded-xl bg-sage p-3 ring-1 ring-slate-200">
+        <div className="mt-4 rounded-xl bg-sage p-3.5 ring-1 ring-slate-200">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-slate-900">9-Stage Telecom Pipeline</span>
             <span className="text-slate-500">

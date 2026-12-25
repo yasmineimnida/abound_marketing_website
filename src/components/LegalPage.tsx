@@ -33,8 +33,7 @@ export default function LegalPage({ kind }: { kind: 'privacy' | 'terms' }) {
         <h1 id="legal-heading" className="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">
           {c.title}
         </h1>
-        <p className="mt-3 inline-block rounded-md bg-gold-200 px-2.5 py-1 text-xs font-semibold text-brand-900">Placeholder — not legal advice</p>
-        <div className="mt-10 space-y-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-10">
+        <div className="mt-8 space-y-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
           {c.sections.map((s) => (
             <div key={s.h}>
               <h2 className="text-lg font-semibold">{s.h}</h2>

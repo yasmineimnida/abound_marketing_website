@@ -1,5 +1,6 @@
 import { CircleCheck, CircleX } from 'lucide-react';
 import SectionHeading from './ui/SectionHeading';
+import { BRAND } from '../config/site';
 
 const rows = [
   {
@@ -26,7 +27,16 @@ const rows = [
 
 export default function BeforeAfter() {
   return (
-    <section aria-labelledby="switch-heading" className="relative bg-sage py-20 sm:py-28">
+    <section aria-labelledby="switch-heading" className="relative isolate overflow-hidden bg-sage py-20 sm:py-24">
+      <img
+        src={BRAND.backgrounds.infraTower}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-left opacity-[0.06] grayscale select-none"
+        loading="lazy"
+      />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-sage via-sage/60 to-sage" aria-hidden="true" />
+
       <div className="container-page">
         <SectionHeading
           id="switch-heading"
@@ -37,11 +47,10 @@ export default function BeforeAfter() {
 
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
           {/* Before */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold">The manual way</h3>
-              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">Before</span>
-            </div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <h3 className="border-b border-slate-100 pb-4 text-lg font-semibold text-slate-900">
+              Legacy manual workflow
+            </h3>
             <ul className="mt-6 space-y-4">
               {rows.map((r) => (
                 <li key={r.before} className="flex gap-3">
@@ -53,22 +62,29 @@ export default function BeforeAfter() {
           </div>
 
           {/* After */}
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 p-6 text-white shadow-xl shadow-brand-900/15 sm:p-8">
-            <div className="dot-grid absolute inset-0 opacity-40" aria-hidden="true" />
-            <div className="relative">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-white">With Abarca</h3>
-                <span className="rounded-full bg-gold-400 px-3 py-1 text-xs font-semibold text-brand-900">After</span>
-              </div>
-              <ul className="mt-6 space-y-4">
-                {rows.map((r) => (
-                  <li key={r.after} className="flex gap-3">
-                    <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold-400" aria-hidden="true" />
-                    <span className="text-sm leading-relaxed text-brand-50 sm:text-[15px]">{r.after}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="relative isolate overflow-hidden rounded-2xl bg-brand-900 p-6 text-white shadow-xl shadow-brand-900/20 ring-1 ring-brand-700/40 sm:p-8">
+            <img
+              src={BRAND.backgrounds.infraTower}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-35 select-none"
+              loading="lazy"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-brand-800/90 via-brand-700/85 to-brand-900/92"
+              aria-hidden="true"
+            />
+            <h3 className="border-b border-white/15 pb-4 text-lg font-semibold text-white">
+              With Abarca
+            </h3>
+            <ul className="mt-6 space-y-4">
+              {rows.map((r) => (
+                <li key={r.after} className="flex gap-3">
+                  <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold-400" aria-hidden="true" />
+                  <span className="text-sm leading-relaxed text-brand-50 sm:text-[15px]">{r.after}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

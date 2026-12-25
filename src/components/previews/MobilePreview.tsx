@@ -10,14 +10,14 @@ const SCREENS = [
     title: 'Field Home & Pre-Departure Check',
     src: BRAND.screenshots.mobileHomePredeparture,
     alt: 'Abarca Android Field Operations Portal showing the Ready to leave the site Pre-Departure Check banner, Projects, Assigned Activity, Close-Out Photos, Site Forms, and Notes',
-    caption: 'Field Operations Portal — Pre-Departure Check flags missing shots before crews leave a cell site.',
+    caption: 'Pre-Departure Check flags missing close-out shots before crews leave a site.',
   },
   {
     id: 'queue',
     title: 'Offline-Resilient Upload Queue',
     src: BRAND.screenshots.mobileUploadQueue,
     alt: 'Abarca Android Upload Queue showing Wi-Fi only video toggle and per-attachment Resume, Pause, Upload Now, and Retry controls',
-    caption: 'Upload Queue — Per-attachment pause, resume, retry, and Wi-Fi-only video controls for low-signal sites.',
+    caption: 'Per-attachment pause, resume, retry, and Wi-Fi-only video controls for weak signal.',
   },
 ] as const;
 
@@ -26,7 +26,11 @@ export default function MobilePreview() {
 
   return (
     <>
-      <PreviewFrame title="Abarca Android · Field Crew App" badge="Live app views">
+      <PreviewFrame
+        header={
+          <span className="text-xs font-semibold text-slate-700">Abarca Android Field Crew App</span>
+        }
+      >
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           {SCREENS.map((screen) => (
             <div key={screen.id} className="flex flex-col items-center">
@@ -34,9 +38,9 @@ export default function MobilePreview() {
                 type="button"
                 onClick={() => setZoomed(screen)}
                 aria-label={`Inspect ${screen.title} full screen`}
-                className="group relative w-full max-w-[235px] rounded-[2rem] bg-slate-900 p-1.5 shadow-xl shadow-slate-900/15 ring-1 ring-slate-900/10 transition-transform duration-200 hover:-translate-y-0.5"
+                className="group relative w-full max-w-[235px] rounded-[1.85rem] bg-slate-950 p-1.5 shadow-xl shadow-slate-900/15 ring-1 ring-slate-900/10 transition-transform duration-200 hover:-translate-y-0.5"
               >
-                <div className="overflow-hidden rounded-[1.6rem] bg-white">
+                <div className="overflow-hidden rounded-[1.5rem] bg-white">
                   <img
                     src={screen.src}
                     alt={screen.alt}
@@ -46,7 +50,7 @@ export default function MobilePreview() {
                     loading="lazy"
                   />
                 </div>
-                <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-slate-900/80 px-2.5 py-1 text-[10px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
+                <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-lg bg-slate-900/80 px-2 py-1 text-[10px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
                   <Expand className="h-3 w-3" aria-hidden="true" /> Zoom
                 </span>
               </button>

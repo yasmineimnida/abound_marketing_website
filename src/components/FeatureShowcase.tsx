@@ -120,7 +120,7 @@ export default function FeatureShowcase() {
   const Preview = tab.Preview;
 
   return (
-    <section id="features" ref={sectionRef} aria-labelledby="features-heading" className="relative py-20 sm:py-28">
+    <section id="features" ref={sectionRef} aria-labelledby="features-heading" className="relative bg-white py-20 sm:py-24">
       <div className="container-page">
         <SectionHeading
           id="features-heading"
@@ -133,7 +133,7 @@ export default function FeatureShowcase() {
           role="tablist"
           aria-label="Platform features"
           onKeyDown={onKeyDown}
-          className="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-2 lg:grid-cols-4"
+          className="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-1.5 rounded-xl border border-slate-200 bg-sage p-1.5 lg:grid-cols-4"
         >
           {TABS.map((t, i) => {
             const Icon = t.icon;

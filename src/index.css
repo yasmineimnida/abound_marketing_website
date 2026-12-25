@@ -28,8 +28,7 @@
   --color-slate-600: #475569;
   --color-slate-900: #0f172a;
 
-  --animate-fade-in: fade-in 0.35s ease-out both;
-  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.3s ease-out both;
 
   @keyframes fade-in {
     from {
@@ -39,16 +38,6 @@
     to {
       opacity: 1;
       transform: translateY(0);
-    }
-  }
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-6px);
     }
   }
 }
@@ -96,16 +85,6 @@
       transition-duration: 0.01ms !important;
     }
   }
-}
-
-@utility dot-grid {
-  background-image: radial-gradient(rgb(0 166 81 / 0.28) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-@utility dot-grid-light {
-  background-image: radial-gradient(rgb(0 166 81 / 0.14) 1px, transparent 1px);
-  background-size: 22px 22px;
 }
 
 @utility container-page {

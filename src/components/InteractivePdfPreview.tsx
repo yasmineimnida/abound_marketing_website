@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CalendarDays, Download, Expand, Eye, History, LayoutGrid } from 'lucide-react';
+import { CalendarDays, Download, Expand, History, LayoutGrid } from 'lucide-react';
 import SectionHeading from './ui/SectionHeading';
 import PhotoTile, { type SceneKind } from './ui/PhotoTile';
 import ScreenshotLightbox from './ui/ScreenshotLightbox';
@@ -96,14 +96,21 @@ export default function InteractivePdfPreview() {
     setHistory((h) => [`${scopeLabel} · ${cols}×${rows} · ${framing === 'fit' ? 'Fit' : 'Fill'} · ${pages} pg`, ...h].slice(0, 3));
 
   return (
-    <section id="closeout-pdf" aria-labelledby="pdf-heading" className="relative overflow-hidden bg-brand-50/60 py-20 sm:py-28">
-      <div className="dot-grid-light absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" aria-hidden="true" />
+    <section id="closeout-pdf" aria-labelledby="pdf-heading" className="relative isolate overflow-hidden bg-brand-50 py-20 sm:py-24">
+      <img
+        src={BRAND.backgrounds.heroTower}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-[0.07] grayscale select-none"
+        loading="lazy"
+      />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-brand-50/90 via-brand-50/65 to-brand-50" aria-hidden="true" />
       <div className="container-page relative">
         <SectionHeading
           id="pdf-heading"
-          eyebrow="Spotlight · Automated Close-Out PDF Engine"
+          eyebrow="Automated Close-Out PDF Engine"
           title="Client-ready COP PDFs, laid out exactly how your client wants them"
-          description="Pick a photo grid, choose All Days or a Specific Day, and watch the page reorganize. This is the same logic that powers Abarca’s one-click export and full in-browser preview."
+          description="Pick a photo grid, choose All Days or a Specific Day, and watch the page reorganize. Preview the full document in-browser before exporting."
         />
 
         <div className="mt-14 grid items-start gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
@@ -187,20 +194,17 @@ export default function InteractivePdfPreview() {
               <button
                 type="button"
                 onClick={exportDemo}
-                className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+                className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
               >
                 <Download className="h-4 w-4" aria-hidden="true" /> Export COP (demo)
               </button>
               <button
                 type="button"
                 onClick={() => setShowExportShot(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-brand-300 hover:text-brand-700"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-brand-300 hover:text-brand-700"
               >
-                <Expand className="h-3.5 w-3.5" aria-hidden="true" /> See real Export modal
+                <Expand className="h-4 w-4" aria-hidden="true" /> View real Export dialog
               </button>
-              <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
-                <Eye className="h-4 w-4" aria-hidden="true" /> Full-file preview before download
-              </span>
             </div>
 
             {history.length > 0 && (

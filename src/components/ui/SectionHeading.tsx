@@ -9,26 +9,37 @@ interface SectionHeadingProps {
   id?: string;
 }
 
-export default function SectionHeading({ eyebrow, title, description, align = 'center', tone = 'light', id }: SectionHeadingProps) {
+export default function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  align = 'center',
+  tone = 'light',
+  id,
+}: SectionHeadingProps) {
   const dark = tone === 'dark';
+  const centered = align === 'center';
+
   return (
-    <div className={`max-w-3xl ${align === 'center' ? 'mx-auto text-center' : ''}`}>
+    <div className={`max-w-3xl ${centered ? 'mx-auto text-center' : ''}`}>
       <p
-        className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] ${
-          dark ? 'bg-white/10 text-gold-300 ring-1 ring-white/15' : 'bg-brand-50 text-brand-700 ring-1 ring-brand-100'
+        className={`inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] ${
+          dark ? 'text-gold-400' : 'text-brand-600'
         }`}
       >
-        <span className={`h-1.5 w-1.5 rounded-full ${dark ? 'bg-gold-400' : 'bg-brand-600'}`} aria-hidden="true" />
+        <span className={`h-px w-5 ${dark ? 'bg-gold-400' : 'bg-brand-600'}`} aria-hidden="true" />
         {eyebrow}
       </p>
       <h2
         id={id}
-        className={`mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl ${dark ? 'text-white' : 'text-slate-900'}`}
+        className={`mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl ${dark ? 'text-white' : 'text-slate-900'}`}
       >
         {title}
       </h2>
       {description && (
-        <p className={`mt-4 text-base leading-relaxed sm:text-lg ${dark ? 'text-brand-100' : 'text-slate-600'}`}>{description}</p>
+        <p className={`mt-4 text-base leading-relaxed sm:text-lg ${dark ? 'text-brand-100' : 'text-slate-600'}`}>
+          {description}
+        </p>
       )}
     </div>
   );
