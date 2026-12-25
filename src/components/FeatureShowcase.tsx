@@ -30,7 +30,7 @@ const TABS: Tab[] = [
       'Custom folders auto-sync to the mobile app—no manual publishing step',
       'Assign field workers to individual photo and video requirements',
       'Review Crew Field Notes & Uploaded Pictures in one workspace',
-      'Branded cover & report templates (e.g. KGI & Abound) with saved Site Info',
+      'Branded cover & report templates (Abound & Client Standard) with saved Site Info',
       'Export All Days or a Specific Day, with tracked export history',
     ],
     Preview: CloseoutPreview,

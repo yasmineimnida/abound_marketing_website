@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { CalendarDays, Download, Expand, History, LayoutGrid } from 'lucide-react';
 import SectionHeading from './ui/SectionHeading';
-import PhotoTile, { type SceneKind } from './ui/PhotoTile';
+import PhotoTile, { type CopPhotoKey } from './ui/PhotoTile';
 import ScreenshotLightbox from './ui/ScreenshotLightbox';
 import TiltCard from './ui/TiltCard';
 import Reveal from './ui/Reveal';
@@ -21,23 +21,23 @@ const DAYS = [
   { day: 3, label: 'Day 3 · Wed' },
 ];
 
-const PHOTOS: { label: string; day: number; scene: SceneKind }[] = [
-  { label: 'Pre — Pole Base', day: 1, scene: 'foundation' },
-  { label: 'Post — Pole Base', day: 1, scene: 'foundation' },
-  { label: 'Pre — Antenna Mount', day: 1, scene: 'tower' },
-  { label: 'Post — Antenna Mount', day: 2, scene: 'tower' },
-  { label: 'Pre — Radio Cabinet', day: 2, scene: 'cabinet' },
-  { label: 'Post — Radio Cabinet', day: 2, scene: 'cabinet' },
-  { label: 'Pre — Meter Socket', day: 2, scene: 'meter' },
-  { label: 'Post — Meter Socket', day: 3, scene: 'meter' },
-  { label: 'Radio Serial Plate', day: 3, scene: 'serial' },
-  { label: 'Grounding Bar', day: 3, scene: 'cabinet' },
-  { label: 'Site Overview — North', day: 3, scene: 'tower' },
-  { label: 'Site Overview — South', day: 3, scene: 'tower' },
+const PHOTOS: { label: string; day: number; photo: CopPhotoKey }[] = [
+  { label: 'Foundation Pad — Pour', day: 1, photo: 'foundationPad' },
+  { label: 'Anchor Bolts & Ground', day: 1, photo: 'anchorBolts' },
+  { label: 'Sector Antenna Mount', day: 1, photo: 'antennaSector' },
+  { label: 'RRU & Coax Jumpers', day: 2, photo: 'rruJumpers' },
+  { label: 'Monopole Coax Clamps', day: 2, photo: 'mastClamps' },
+  { label: 'H-Frame Utility Rack', day: 2, photo: 'compoundRack' },
+  { label: 'Tower Elevation — North', day: 2, photo: 'towerOverview' },
+  { label: 'Microwave & Rigging', day: 3, photo: 'microwaveArray' },
+  { label: 'Sector Panel — Final', day: 3, photo: 'antennaSector' },
+  { label: 'Compound Pad — Final', day: 3, photo: 'foundationPad' },
+  { label: 'Tower Overview — South', day: 3, photo: 'towerOverview' },
+  { label: 'Utility Conduit Check', day: 3, photo: 'compoundRack' },
 ];
 
 type Scope = 'all' | 'day';
-type Template = 'Abound' | 'KGI';
+type Template = 'Abound' | 'Client Standard';
 
 function Segmented<T extends string | number>({
   label,
@@ -195,7 +195,12 @@ export default function InteractivePdfPreview() {
                 </div>
                 <div>
                   <p className="mb-2.5 text-sm font-semibold text-white">Report template</p>
-                  <Segmented label="Report template" options={['Abound', 'KGI'] as const} value={template} onChange={setTemplate} />
+                  <Segmented
+                    label="Report template"
+                    options={['Abound', 'Client Standard'] as const}
+                    value={template}
+                    onChange={setTemplate}
+                  />
                 </div>
               </div>
 
@@ -272,7 +277,7 @@ export default function InteractivePdfPreview() {
                       <span className="text-[8px] font-semibold tracking-wide text-brand-100 sm:text-[9px]">· CLOSE-OUT PACKAGE</span>
                     </span>
                   ) : (
-                    <span className="text-[9px] font-semibold tracking-wide sm:text-[10px]">KGI · CLOSE-OUT PACKAGE</span>
+                    <span className="text-[9px] font-semibold tracking-wide sm:text-[10px]">CLIENT STANDARD · CLOSE-OUT PACKAGE</span>
                   )}
                   <span className={`text-[8px] sm:text-[9px] ${isAbound ? 'text-gold-300' : 'text-brand-200'}`}>{scopeLabel}</span>
                 </div>
@@ -292,8 +297,8 @@ export default function InteractivePdfPreview() {
                 >
                   {cells.map((p, i) =>
                     p ? (
-                      <div key={p.label} className="flex min-h-0 flex-col overflow-hidden rounded-sm bg-white/90 ring-1 ring-brand-200/80">
-                        <PhotoTile scene={p.scene} framing={framing} className="min-h-0 flex-1" />
+                      <div key={p.label} className="flex min-h-0 flex-col overflow-hidden rounded-sm bg-white/95 ring-1 ring-brand-200/80">
+                        <PhotoTile photo={p.photo} alt={p.label} framing={framing} className="min-h-0 flex-1" />
                         <div className="flex items-center justify-between gap-1 bg-brand-50/90 px-1 py-0.5">
                           <span className="truncate text-[6.5px] font-medium text-brand-900 sm:text-[7.5px]">{p.label}</span>
                           <span className="shrink-0 text-[6px] text-brand-700 sm:text-[7px]">D{p.day}</span>

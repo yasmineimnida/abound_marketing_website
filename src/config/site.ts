@@ -52,6 +52,16 @@ export const BRAND = {
     mobileHomePredeparture: '/brand/screenshots/mobile-home-predeparture.png',
     mobileUploadQueue: '/brand/screenshots/mobile-upload-queue.png',
   },
+  copPhotos: {
+    foundationPad: '/brand/cop/foundation-pad.jpg',
+    anchorBolts: '/brand/cop/anchor-bolts.jpg',
+    compoundRack: '/brand/cop/compound-rack.jpg',
+    antennaSector: '/brand/cop/antenna-sector.jpg',
+    rruJumpers: '/brand/cop/rru-jumpers.jpg',
+    mastClamps: '/brand/cop/mast-clamps.jpg',
+    towerOverview: '/brand/cop/tower-overview.jpg',
+    microwaveArray: '/brand/cop/microwave-array.jpg',
+  },
 } as const;
 
 export const FLAGS = {
