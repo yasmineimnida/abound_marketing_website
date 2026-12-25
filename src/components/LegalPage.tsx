@@ -25,19 +25,19 @@ const CONTENT = {
 export default function LegalPage({ kind }: { kind: 'privacy' | 'terms' }) {
   const c = CONTENT[kind];
   return (
-    <section aria-labelledby="legal-heading" className="bg-sage py-16 sm:py-24">
+    <section aria-labelledby="legal-heading" className="bg-midnight py-16 sm:py-24">
       <div className="container-page max-w-3xl">
-        <a href="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 hover:underline">
+        <a href="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-400 hover:underline">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to home
         </a>
-        <h1 id="legal-heading" className="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">
+        <h1 id="legal-heading" className="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl">
           {c.title}
         </h1>
-        <div className="mt-8 space-y-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+        <div className="glass-dark mt-8 space-y-8 rounded-2xl p-6 sm:p-10">
           {c.sections.map((s) => (
             <div key={s.h}>
-              <h2 className="text-lg font-semibold">{s.h}</h2>
-              <p className="mt-2 leading-relaxed text-slate-600">{s.p}</p>
+              <h2 className="text-lg font-semibold text-white">{s.h}</h2>
+              <p className="mt-2 leading-relaxed text-brand-100/80">{s.p}</p>
             </div>
           ))}
         </div>

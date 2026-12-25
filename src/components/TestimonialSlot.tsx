@@ -9,12 +9,12 @@ export default function TestimonialSlot() {
   if (!FLAGS.showTestimonial) return null;
 
   return (
-    <section aria-label="Client testimonial" className="bg-sage py-16">
+    <section aria-label="Client testimonial" className="bg-midnight py-16">
       <div className="container-page">
-        <figure className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-          <blockquote className="text-lg font-medium leading-relaxed text-slate-900">“{TESTIMONIAL.quote}”</blockquote>
-          <figcaption className="mt-5 text-sm text-slate-500">
-            <span className="font-semibold text-slate-900">{TESTIMONIAL.name}</span> · {TESTIMONIAL.title}, {TESTIMONIAL.company}
+        <figure className="glass-dark mx-auto max-w-3xl rounded-2xl p-8 text-center">
+          <blockquote className="text-lg font-medium leading-relaxed text-white">“{TESTIMONIAL.quote}”</blockquote>
+          <figcaption className="mt-5 text-sm text-brand-200/80">
+            <span className="font-semibold text-white">{TESTIMONIAL.name}</span> · {TESTIMONIAL.title}, {TESTIMONIAL.company}
           </figcaption>
         </figure>
       </div>

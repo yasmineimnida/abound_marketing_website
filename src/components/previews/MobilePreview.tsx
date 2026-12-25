@@ -27,7 +27,7 @@ export default function MobilePreview() {
 
   return (
     <>
-      <PreviewFrame header={<span className="text-xs font-semibold text-slate-700">Abarca Android Field Crew App</span>}>
+      <PreviewFrame header={<span className="text-xs font-semibold text-white">Abarca Android Field Crew App</span>}>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           {SCREENS.map((screen) => (
             <div key={screen.id} className="flex flex-col items-center">
@@ -36,9 +36,9 @@ export default function MobilePreview() {
                   type="button"
                   onClick={() => setZoomed(screen)}
                   aria-label={`Inspect ${screen.title} full screen`}
-                  className="group relative block w-full rounded-[1.85rem] bg-slate-950 p-1.5 shadow-2xl shadow-brand-900/20 ring-1 ring-white/15"
+                  className="group relative block w-full rounded-[1.85rem] border border-brand-400/35 bg-slate-950 p-1.5 shadow-2xl shadow-black/55"
                 >
-                  <div className="overflow-hidden rounded-[1.5rem] bg-white">
+                  <div className="overflow-hidden rounded-[1.5rem] bg-midnight">
                     <img
                       src={screen.src}
                       alt={screen.alt}
@@ -48,13 +48,13 @@ export default function MobilePreview() {
                       loading="lazy"
                     />
                   </div>
-                  <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-lg bg-slate-900/80 px-2 py-1 text-[10px] font-medium text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                  <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-lg bg-midnight/85 px-2 py-1 text-[10px] font-medium text-white opacity-0 ring-1 ring-white/20 backdrop-blur-sm transition-opacity group-hover:opacity-100">
                     <Expand className="h-3 w-3" aria-hidden="true" /> Zoom
                   </span>
                 </button>
               </TiltCard>
-              <p className="mt-3.5 text-center text-xs font-semibold text-slate-900">{screen.title}</p>
-              <p className="mt-0.5 max-w-[240px] text-center text-[11px] leading-relaxed text-slate-500">{screen.caption}</p>
+              <p className="mt-3.5 text-center text-xs font-semibold text-white">{screen.title}</p>
+              <p className="mt-0.5 max-w-[240px] text-center text-[11px] leading-relaxed text-brand-100/75">{screen.caption}</p>
             </div>
           ))}
         </div>

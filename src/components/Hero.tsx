@@ -41,7 +41,7 @@ export default function Hero() {
             <span className="text-gradient-vibrant">save time and close out faster.</span>
           </h1>
 
-          <p className="mt-6 text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="mt-6 text-base leading-relaxed text-brand-100/90 sm:text-lg">
             Abarca is a purpose-built web and Android platform that connects telecom crews to the office in real time—from
             NTP and site surveys to automated Close-Out Package PDFs and invoicing.
           </p>

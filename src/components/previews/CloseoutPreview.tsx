@@ -31,13 +31,13 @@ export default function CloseoutPreview() {
       <PreviewFrame
         header={
           <>
-            <div role="group" aria-label="Switch Close-Out screen" className="inline-flex rounded-lg bg-slate-200/70 p-0.5">
+            <div role="group" aria-label="Switch Close-Out screen" className="inline-flex rounded-lg bg-white/10 p-0.5">
               <button
                 type="button"
                 aria-pressed={view === 'builder'}
                 onClick={() => setView('builder')}
                 className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
-                  view === 'builder' ? 'bg-white text-brand-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                  view === 'builder' ? 'bg-brand-400 text-midnight shadow-sm' : 'text-brand-100/80 hover:text-white'
                 }`}
               >
                 <FolderTree className="h-3.5 w-3.5" aria-hidden="true" />
@@ -48,7 +48,7 @@ export default function CloseoutPreview() {
                 aria-pressed={view === 'export'}
                 onClick={() => setView('export')}
                 className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
-                  view === 'export' ? 'bg-white text-brand-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                  view === 'export' ? 'bg-brand-400 text-midnight shadow-sm' : 'text-brand-100/80 hover:text-white'
                 }`}
               >
                 <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -58,7 +58,7 @@ export default function CloseoutPreview() {
             <button
               type="button"
               onClick={() => setZoomed(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-brand-300 hover:text-brand-700"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 text-xs font-medium text-white transition-colors hover:border-brand-400/50 hover:text-brand-300"
             >
               <Expand className="h-3.5 w-3.5" aria-hidden="true" />
               Expand
@@ -69,7 +69,7 @@ export default function CloseoutPreview() {
         <button
           type="button"
           onClick={() => setZoomed(true)}
-          className="group block w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-left"
+          className="group block w-full overflow-hidden rounded-xl border border-white/15 bg-midnight text-left"
           aria-label={`Inspect ${current.label} full screen`}
         >
           <img
@@ -82,7 +82,7 @@ export default function CloseoutPreview() {
             loading="lazy"
           />
         </button>
-        <p className="mt-3 text-xs text-slate-500">{current.caption}</p>
+        <p className="mt-3 text-xs text-brand-100/80">{current.caption}</p>
       </PreviewFrame>
 
       <ScreenshotLightbox

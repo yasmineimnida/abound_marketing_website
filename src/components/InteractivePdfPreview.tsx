@@ -53,7 +53,7 @@ function Segmented<T extends string | number>({
   render?: (v: T) => string;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1">
+    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-xl border border-white/10 bg-midnight/70 p-1">
       {options.map((opt) => {
         const checked = opt === value;
         return (
@@ -63,8 +63,10 @@ function Segmented<T extends string | number>({
             role="radio"
             aria-checked={checked}
             onClick={() => onChange(opt)}
-            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors sm:text-[13px] ${
-              checked ? 'bg-white text-brand-700 shadow-sm ring-1 ring-slate-200' : 'text-slate-600 hover:text-slate-900'
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all sm:text-[13px] ${
+              checked
+                ? 'bg-gradient-to-r from-brand-400 to-brand-500 text-midnight shadow-sm'
+                : 'text-brand-100/80 hover:bg-white/10 hover:text-white'
             }`}
           >
             {render ? render(opt) : String(opt)}
@@ -104,11 +106,11 @@ export default function InteractivePdfPreview() {
         src={BRAND.backgrounds.heroTower}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-30 h-full w-full object-cover object-center opacity-35 select-none"
+        className="pointer-events-none absolute inset-0 -z-30 h-full w-full object-cover object-center opacity-40 select-none"
         loading="lazy"
       />
       <div
-        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-br from-midnight/92 via-midnight/78 to-brand-900/72"
+        className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-br from-midnight/90 via-midnight/76 to-brand-900/72"
         aria-hidden="true"
       />
       <SignalWaves className="absolute inset-x-0 bottom-0 -z-10 h-56 w-full opacity-75" flip />
@@ -128,182 +130,188 @@ export default function InteractivePdfPreview() {
         </Reveal>
 
         <div className="mt-14 grid items-start gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
-          {/* Controls */}
+          {/* Dark frosted glass controls */}
           <Reveal delay={80}>
-            <div className="space-y-6 rounded-2xl border border-white/15 bg-white p-5 shadow-2xl shadow-black/40 sm:p-7">
-            <div>
-              <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-900">
-                <LayoutGrid className="h-4 w-4 text-brand-600" aria-hidden="true" /> Photo grid (Columns × Rows)
-              </p>
-              <Segmented
-                label="Photo grid preset"
-                options={[0, 1, 2, 3] as const}
-                value={presetIdx as 0 | 1 | 2 | 3}
-                onChange={(v) => {
-                  setPresetIdx(v);
-                  setPage(0);
-                }}
-                render={(v) => `${PRESETS[v].cols}×${PRESETS[v].rows}`}
-              />
-              <p className="mt-2 text-xs text-slate-500">
-                The full product supports presets from 1×1 through 4×2 plus custom Columns × Rows. 2×4 is the standard Pre &amp; Post layout.
-              </p>
-            </div>
+            <div className="glass-dark space-y-6 rounded-2xl p-5 sm:p-7">
+              <div>
+                <p className="mb-2.5 flex items-center gap-2 text-sm font-semibold text-white">
+                  <LayoutGrid className="h-4 w-4 text-brand-400" aria-hidden="true" /> Photo grid (Columns × Rows)
+                </p>
+                <Segmented
+                  label="Photo grid preset"
+                  options={[0, 1, 2, 3] as const}
+                  value={presetIdx as 0 | 1 | 2 | 3}
+                  onChange={(v) => {
+                    setPresetIdx(v);
+                    setPage(0);
+                  }}
+                  render={(v) => `${PRESETS[v].cols}×${PRESETS[v].rows}`}
+                />
+                <p className="mt-2 text-xs text-brand-100/70">
+                  The full product supports presets from 1×1 through 4×2 plus custom Columns × Rows. 2×4 is the standard Pre &amp; Post layout.
+                </p>
+              </div>
 
-            <div>
-              <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-900">
-                <CalendarDays className="h-4 w-4 text-brand-600" aria-hidden="true" /> Export by day
-              </p>
-              <Segmented
-                label="Export scope"
-                options={['all', 'day'] as const}
-                value={scope}
-                onChange={(v) => {
-                  setScope(v);
-                  setPage(0);
-                }}
-                render={(v) => (v === 'all' ? 'All Days' : 'Specific Day')}
-              />
-              {scope === 'day' && (
-                <div className="mt-3 animate-fade-in">
+              <div>
+                <p className="mb-2.5 flex items-center gap-2 text-sm font-semibold text-white">
+                  <CalendarDays className="h-4 w-4 text-brand-400" aria-hidden="true" /> Export by day
+                </p>
+                <Segmented
+                  label="Export scope"
+                  options={['all', 'day'] as const}
+                  value={scope}
+                  onChange={(v) => {
+                    setScope(v);
+                    setPage(0);
+                  }}
+                  render={(v) => (v === 'all' ? 'All Days' : 'Specific Day')}
+                />
+                {scope === 'day' && (
+                  <div className="mt-3 animate-fade-in">
+                    <Segmented
+                      label="Field upload day"
+                      options={[1, 2, 3] as const}
+                      value={day as 1 | 2 | 3}
+                      onChange={(v) => {
+                        setDay(v);
+                        setPage(0);
+                      }}
+                      render={(v) => DAYS[v - 1].label}
+                    />
+                  </div>
+                )}
+              </div>
+
+              <div className="grid gap-6 sm:grid-cols-2">
+                <div>
+                  <p className="mb-2.5 text-sm font-semibold text-white">Photo framing</p>
                   <Segmented
-                    label="Field upload day"
-                    options={[1, 2, 3] as const}
-                    value={day as 1 | 2 | 3}
-                    onChange={(v) => {
-                      setDay(v);
-                      setPage(0);
-                    }}
-                    render={(v) => DAYS[v - 1].label}
+                    label="Photo framing"
+                    options={['fit', 'fill'] as const}
+                    value={framing}
+                    onChange={setFraming}
+                    render={(v) => (v === 'fit' ? 'Fit' : 'Fill')}
                   />
+                </div>
+                <div>
+                  <p className="mb-2.5 text-sm font-semibold text-white">Report template</p>
+                  <Segmented label="Report template" options={['Abound', 'KGI'] as const} value={template} onChange={setTemplate} />
+                </div>
+              </div>
+
+              <dl className="grid grid-cols-2 gap-3 rounded-xl border border-white/10 bg-white/[0.05] p-4 text-sm sm:grid-cols-4">
+                {[
+                  ['Scope', scopeLabel],
+                  ['Photos', String(photos.length)],
+                  ['Grid', `${cols}×${rows}`],
+                  ['Pages', String(pages)],
+                ].map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="text-[11px] uppercase tracking-wide text-brand-200/75">{k}</dt>
+                    <dd className="mt-0.5 font-semibold text-white">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={exportDemo}
+                  className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-brand-400 to-brand-500 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-midnight shadow-[0_10px_28px_-6px_rgba(0,208,104,0.5)] transition-all hover:-translate-y-0.5 hover:brightness-110"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" /> Export COP (demo)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowExportShot(true)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-white transition-colors hover:border-brand-400/60 hover:bg-white/15"
+                >
+                  <Expand className="h-3.5 w-3.5" aria-hidden="true" /> View real Export dialog
+                </button>
+              </div>
+
+              {history.length > 0 && (
+                <div className="animate-fade-in" aria-live="polite">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold text-brand-200">
+                    <History className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" /> Export history
+                  </p>
+                  <ul className="mt-2 space-y-1.5">
+                    {history.map((h, i) => (
+                      <li key={h + i} className="rounded-lg border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs text-white/90">
+                        {h} <span className="text-brand-300">· {i === 0 ? 'just now' : 'earlier'}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
             </div>
-
-            <div className="grid gap-6 sm:grid-cols-2">
-              <div>
-                <p className="mb-2 text-sm font-semibold text-slate-900">Photo framing</p>
-                <Segmented label="Photo framing" options={['fit', 'fill'] as const} value={framing} onChange={setFraming} render={(v) => (v === 'fit' ? 'Fit' : 'Fill')} />
-              </div>
-              <div>
-                <p className="mb-2 text-sm font-semibold text-slate-900">Report template</p>
-                <Segmented label="Report template" options={['Abound', 'KGI'] as const} value={template} onChange={setTemplate} />
-              </div>
-            </div>
-
-            <dl className="grid grid-cols-2 gap-3 rounded-xl bg-sage p-4 text-sm ring-1 ring-slate-200 sm:grid-cols-4">
-              {[
-                ['Scope', scopeLabel],
-                ['Photos', String(photos.length)],
-                ['Grid', `${cols}×${rows}`],
-                ['Pages', String(pages)],
-              ].map(([k, v]) => (
-                <div key={k}>
-                  <dt className="text-[11px] uppercase tracking-wide text-slate-500">{k}</dt>
-                  <dd className="mt-0.5 font-semibold text-slate-900">{v}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={exportDemo}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand-500/30 transition-all hover:-translate-y-0.5 hover:from-brand-400 hover:to-brand-600"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" /> Export COP (demo)
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowExportShot(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50/70 px-4 py-2.5 text-sm font-medium text-brand-700 transition-colors hover:bg-brand-100"
-              >
-                <Expand className="h-4 w-4" aria-hidden="true" /> View real Export dialog
-              </button>
-            </div>
-
-            {history.length > 0 && (
-              <div className="animate-fade-in" aria-live="polite">
-                <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                  <History className="h-3.5 w-3.5" aria-hidden="true" /> Export history
-                </p>
-                <ul className="mt-2 space-y-1">
-                  {history.map((h, i) => (
-                    <li key={h + i} className="rounded-lg bg-slate-50 px-3 py-1.5 text-xs text-slate-600 ring-1 ring-slate-200">
-                      {h} <span className="text-slate-500">· {i === 0 ? 'just now' : 'earlier'}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            </div>
           </Reveal>
 
-          {/* Live 3D-tilting mini PDF page */}
+          {/* Live 3D-tilting mini PDF sheet */}
           <Reveal delay={160} className="relative mx-auto w-full max-w-[440px]">
-            <TiltCard maxTilt={8} lift={12} glare="light" className="rounded-xl">
+            <TiltCard maxTilt={8} lift={12} glare="dark" className="rounded-xl">
               <div
-                className="pointer-events-none absolute inset-x-4 -bottom-3 top-3 rounded-xl bg-white/60 shadow-lg ring-1 ring-slate-200/80 backdrop-blur-xs"
+                className="pointer-events-none absolute inset-x-4 -bottom-3 top-3 rounded-xl border border-brand-400/25 bg-brand-900/50 backdrop-blur-sm"
                 style={{ transform: 'translateZ(-18px)' }}
                 aria-hidden="true"
               />
               <div
-                className="pointer-events-none absolute inset-x-8 -bottom-5 top-5 rounded-xl bg-white/40 ring-1 ring-slate-200/60"
+                className="pointer-events-none absolute inset-x-8 -bottom-5 top-5 rounded-xl border border-brand-400/15 bg-brand-900/35"
                 style={{ transform: 'translateZ(-34px)' }}
                 aria-hidden="true"
               />
               <figure
-                className="relative flex aspect-[8.5/11] flex-col rounded-xl bg-white p-[5%] shadow-2xl shadow-brand-900/20 ring-1 ring-slate-200"
+                className="relative flex aspect-[8.5/11] flex-col rounded-xl bg-[#eef6f1] p-[5%] shadow-[0_30px_65px_-18px_rgba(0,0,0,0.65)] ring-1 ring-brand-300/35"
                 aria-label={`Close-Out PDF page preview: ${scopeLabel}, ${cols} by ${rows} grid, ${framing} framing, page ${current + 1} of ${pages}`}
               >
-              {/* Header */}
-              <div className={`flex items-center justify-between rounded px-2.5 py-1.5 ${isAbound ? 'bg-brand-600 text-white' : 'bg-slate-800 text-white'}`}>
-                {isAbound ? (
-                  <span className="inline-flex items-center gap-1.5">
-                    <img src={BRAND.logoWhiteSrc} alt="Abarca" width={453} height={154} className="h-3.5 w-auto object-contain" />
-                    <span className="text-[8px] font-semibold tracking-wide text-brand-100 sm:text-[9px]">· CLOSE-OUT PACKAGE</span>
-                  </span>
-                ) : (
-                  <span className="text-[9px] font-semibold tracking-wide sm:text-[10px]">KGI · CLOSE-OUT PACKAGE</span>
-                )}
-                <span className={`text-[8px] sm:text-[9px] ${isAbound ? 'text-gold-300' : 'text-slate-300'}`}>{scopeLabel}</span>
-              </div>
-              <div className="mt-1.5 grid grid-cols-3 gap-1 border-b border-slate-200 pb-1.5 text-[7px] text-slate-500 sm:text-[8px]">
-                <span>
-                  Site: <b className="font-semibold text-slate-800">A-102</b>
-                </span>
-                <span>Folder: Equipment Install</span>
-                <span className="text-right">Pre &amp; Post</span>
-              </div>
-
-              {/* Grid */}
-              <div
-                key={`${presetIdx}-${scope}-${day}-${current}`}
-                className="mt-2 grid min-h-0 flex-1 animate-fade-in gap-1.5"
-                style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}
-              >
-                {cells.map((p, i) =>
-                  p ? (
-                    <div key={p.label} className="flex min-h-0 flex-col overflow-hidden rounded-sm ring-1 ring-slate-200">
-                      <PhotoTile scene={p.scene} framing={framing} className="min-h-0 flex-1" />
-                      <div className="flex items-center justify-between gap-1 bg-white px-1 py-0.5">
-                        <span className="truncate text-[6.5px] font-medium text-slate-700 sm:text-[7.5px]">{p.label}</span>
-                        <span className="shrink-0 text-[6px] text-slate-500 sm:text-[7px]">D{p.day}</span>
-                      </div>
-                    </div>
+                {/* Header */}
+                <div className={`flex items-center justify-between rounded px-2.5 py-1.5 ${isAbound ? 'bg-brand-600 text-white' : 'bg-midnight-soft text-white'}`}>
+                  {isAbound ? (
+                    <span className="inline-flex items-center gap-1.5">
+                      <img src={BRAND.logoWhiteSrc} alt="Abarca" width={453} height={154} className="h-3.5 w-auto object-contain" />
+                      <span className="text-[8px] font-semibold tracking-wide text-brand-100 sm:text-[9px]">· CLOSE-OUT PACKAGE</span>
+                    </span>
                   ) : (
-                    <div key={`empty-${i}`} className="rounded-sm border border-dashed border-slate-200" aria-hidden="true" />
-                  ),
-                )}
-              </div>
+                    <span className="text-[9px] font-semibold tracking-wide sm:text-[10px]">KGI · CLOSE-OUT PACKAGE</span>
+                  )}
+                  <span className={`text-[8px] sm:text-[9px] ${isAbound ? 'text-gold-300' : 'text-brand-200'}`}>{scopeLabel}</span>
+                </div>
+                <div className="mt-1.5 grid grid-cols-3 gap-1 border-b border-brand-200 pb-1.5 text-[7px] text-brand-800/80 sm:text-[8px]">
+                  <span>
+                    Site: <b className="font-semibold text-brand-900">A-102</b>
+                  </span>
+                  <span>Folder: Equipment Install</span>
+                  <span className="text-right">Pre &amp; Post</span>
+                </div>
 
-              {/* Footer */}
-              <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-1.5 text-[7px] text-slate-500 sm:text-[8px]">
-                <span>Generated by Abarca</span>
-                <span>
-                  Page {current + 1} of {pages}
-                </span>
-              </div>
+                {/* Grid */}
+                <div
+                  key={`${presetIdx}-${scope}-${day}-${current}`}
+                  className="mt-2 grid min-h-0 flex-1 animate-fade-in gap-1.5"
+                  style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}
+                >
+                  {cells.map((p, i) =>
+                    p ? (
+                      <div key={p.label} className="flex min-h-0 flex-col overflow-hidden rounded-sm bg-white/90 ring-1 ring-brand-200/80">
+                        <PhotoTile scene={p.scene} framing={framing} className="min-h-0 flex-1" />
+                        <div className="flex items-center justify-between gap-1 bg-brand-50/90 px-1 py-0.5">
+                          <span className="truncate text-[6.5px] font-medium text-brand-900 sm:text-[7.5px]">{p.label}</span>
+                          <span className="shrink-0 text-[6px] text-brand-700 sm:text-[7px]">D{p.day}</span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div key={`empty-${i}`} className="rounded-sm border border-dashed border-brand-300/60" aria-hidden="true" />
+                    ),
+                  )}
+                </div>
+
+                {/* Footer */}
+                <div className="mt-2 flex items-center justify-between border-t border-brand-200 pt-1.5 text-[7px] text-brand-800/80 sm:text-[8px]">
+                  <span>Generated by Abarca</span>
+                  <span>
+                    Page {current + 1} of {pages}
+                  </span>
+                </div>
               </figure>
             </TiltCard>
 
@@ -316,10 +324,10 @@ export default function InteractivePdfPreview() {
                     onClick={() => setPage(i)}
                     aria-label={`View page ${i + 1}`}
                     aria-current={i === current ? 'page' : undefined}
-                    className={`h-8 min-w-8 rounded-lg px-2 text-xs font-semibold transition-all ${
+                    className={`h-8 min-w-8 rounded-lg px-2 text-xs font-bold transition-all ${
                       i === current
-                        ? 'bg-gold-400 text-brand-900 shadow-md shadow-gold-400/35'
-                        : 'glass-dark text-white hover:border-gold-300/60'
+                        ? 'bg-brand-400 text-midnight shadow-md shadow-brand-400/40'
+                        : 'glass-dark text-white hover:border-brand-400/60'
                     }`}
                   >
                     {i + 1}

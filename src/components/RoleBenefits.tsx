@@ -2,6 +2,7 @@ import { ClipboardCheck, HardHat, Receipt, Users, type LucideIcon } from 'lucide
 import SectionHeading from './ui/SectionHeading';
 import TiltCard from './ui/TiltCard';
 import Reveal from './ui/Reveal';
+import { BRAND } from '../config/site';
 
 const roles: { icon: LucideIcon; role: string; summary: string; benefits: string[]; iconGrad: string }[] = [
   {
@@ -9,28 +10,28 @@ const roles: { icon: LucideIcon; role: string; summary: string; benefits: string
     role: 'Project Managers',
     summary: 'See every site’s status without chasing updates.',
     benefits: ['9-stage pipeline across all sites', 'Crew Calendar & weekly schedule emails', 'Live End-of-Week field status'],
-    iconGrad: 'from-brand-400 to-brand-600 text-white shadow-brand-500/30',
+    iconGrad: 'from-brand-400 to-brand-500 text-midnight shadow-brand-400/35',
   },
   {
     icon: HardHat,
     role: 'Field Crews',
     summary: 'Know exactly what to shoot—and leave site once.',
     benefits: ['Assigned activity & required photos', 'Pre-Departure Check before leaving', 'Uploads that survive weak signal'],
-    iconGrad: 'from-gold-300 to-gold-500 text-brand-900 shadow-gold-400/35',
+    iconGrad: 'from-gold-300 to-gold-500 text-midnight shadow-gold-400/40',
   },
   {
     icon: ClipboardCheck,
     role: 'QA & Close-Out Coordinators',
     summary: 'Review, organize, and deliver COPs in minutes.',
     benefits: ['Folder-by-folder photo review', 'Crew field notes in context', 'Gridded, branded PDF export by day'],
-    iconGrad: 'from-teal-400 to-brand-600 text-white shadow-teal-500/30',
+    iconGrad: 'from-teal-300 to-brand-400 text-midnight shadow-teal-400/35',
   },
   {
     icon: Receipt,
     role: 'Billing & Operations',
     summary: 'Bill completed work faster and stay on top of subs.',
     benefits: ['Multi-step invoice generator', 'Subcontractor invoice reminders', 'Executive analytics dashboard'],
-    iconGrad: 'from-brand-500 to-brand-700 text-white shadow-brand-600/30',
+    iconGrad: 'from-brand-300 to-brand-500 text-midnight shadow-brand-400/35',
   },
 ];
 
@@ -39,25 +40,29 @@ export default function RoleBenefits() {
     <section
       id="teams"
       aria-labelledby="teams-heading"
-      className="relative isolate overflow-hidden bg-gradient-to-br from-brand-50 via-white to-gold-100/55 py-20 sm:py-24"
+      className="relative isolate overflow-hidden bg-gradient-to-br from-[#072216] via-[#0a2d1d] to-midnight py-20 sm:py-28"
     >
-      <div
+      <img
+        src={BRAND.backgrounds.heroTower}
+        alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-12 -z-10 h-96 w-96 rounded-full bg-brand-200/55 blur-3xl"
+        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-20 select-none"
+        loading="lazy"
       />
       <div
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-midnight/85 via-[#072216]/75 to-midnight/92"
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-8 -z-10 h-80 w-80 rounded-full bg-gold-200/55 blur-3xl"
       />
 
       <div className="container-page">
         <Reveal>
           <SectionHeading
             id="teams-heading"
+            tone="dark"
             eyebrow="Built for Every Role"
             title={
               <>
-                Everyone works from <span className="text-gradient-emerald">the same source of truth</span>
+                Everyone works from <span className="text-gradient-vibrant">the same source of truth.</span>
               </>
             }
             description="Role-based dashboards for Admins, Managers, Engineers, and Field Workers—each seeing what they need, nothing they don’t."
@@ -70,8 +75,8 @@ export default function RoleBenefits() {
                 as="article"
                 maxTilt={7}
                 lift={10}
-                glare="light"
-                className="glass-light group flex h-full flex-col rounded-2xl border-brand-100/90 p-6 hover:border-brand-400/70"
+                glare="dark"
+                className="glass-dark group flex h-full flex-col rounded-2xl p-6 hover:border-brand-400/55"
               >
                 <span
                   className={`flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br shadow-lg transition-transform duration-200 group-hover:scale-105 ${iconGrad}`}
@@ -79,12 +84,12 @@ export default function RoleBenefits() {
                 >
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-5 text-base font-semibold text-slate-900">{role}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{summary}</p>
-                <ul className="mt-5 space-y-2 border-t border-slate-200/60 pt-4">
+                <h3 className="mt-5 text-base font-bold text-white">{role}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-brand-100/80">{summary}</p>
+                <ul className="mt-5 space-y-2 border-t border-white/10 pt-4">
                   {benefits.map((b) => (
-                    <li key={b} className="flex gap-2 text-[13px] text-slate-700">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true" />
+                    <li key={b} className="flex gap-2 text-[13px] text-white/90">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400" aria-hidden="true" />
                       {b}
                     </li>
                   ))}

@@ -40,7 +40,7 @@ export default function SecurityStrip() {
                 Enterprise-grade foundations <span className="text-gradient-vibrant">for field data.</span>
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-slate-300">
+            <p className="max-w-md text-sm leading-relaxed text-brand-100/85">
               Built so the office and field always see the same, permissioned data—whether crews are online or not.
             </p>
           </div>
@@ -63,7 +63,7 @@ export default function SecurityStrip() {
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 text-sm font-semibold text-white">{title}</h3>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-slate-300">{body}</p>
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-brand-100/80">{body}</p>
                 </TiltCard>
               </Reveal>
             </li>

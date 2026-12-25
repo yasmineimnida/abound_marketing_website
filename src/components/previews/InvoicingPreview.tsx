@@ -17,11 +17,11 @@ export default function InvoicingPreview() {
       <PreviewFrame
         header={
           <>
-            <span className="text-xs font-semibold text-slate-700">Invoice Status Tracker</span>
+            <span className="text-xs font-semibold text-white">Invoice Status Tracker</span>
             <button
               type="button"
               onClick={() => setZoomed(true)}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-brand-300 hover:text-brand-700"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 text-xs font-medium text-white transition-colors hover:border-brand-400/50 hover:text-brand-300"
             >
               <Expand className="h-3.5 w-3.5" aria-hidden="true" />
               Expand
@@ -33,7 +33,7 @@ export default function InvoicingPreview() {
           type="button"
           onClick={() => setZoomed(true)}
           aria-label="Inspect Invoice Status Tracker full screen"
-          className="group block w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-left"
+          className="group block w-full overflow-hidden rounded-xl border border-white/15 bg-midnight text-left"
         >
           <img
             src={BRAND.screenshots.invoicingDashboard}
@@ -44,7 +44,7 @@ export default function InvoicingPreview() {
             loading="lazy"
           />
         </button>
-        <p className="mt-3 text-xs text-slate-500">{caption}</p>
+        <p className="mt-3 text-xs text-brand-100/80">{caption}</p>
       </PreviewFrame>
 
       <ScreenshotLightbox

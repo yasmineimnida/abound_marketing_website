@@ -43,62 +43,71 @@ export default function FaqSection() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="bg-white py-20 sm:py-24">
+    <section
+      id="faq"
+      aria-labelledby="faq-heading"
+      className="relative isolate overflow-hidden bg-gradient-to-b from-midnight via-midnight-soft to-midnight py-20 sm:py-28"
+    >
       <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <Reveal>
           <SectionHeading
             id="faq-heading"
+            tone="dark"
             align="left"
             eyebrow="FAQ"
-            title="Questions from telecom teams"
-            description="Can’t find what you’re looking for? Book a demo and we’ll walk through your exact close-out requirements."
+            title={
+              <>
+                Questions from <span className="text-gradient-vibrant">telecom teams.</span>
+              </>
+            }
+            description="Can’t find what you’re looking for? Schedule a demo and we’ll walk through your exact close-out requirements."
           />
-          <a href="#demo" className="mt-6 inline-flex text-sm font-semibold text-brand-700 hover:underline">
+          <a href="#demo" className="mt-6 inline-flex text-sm font-semibold text-brand-400 transition-colors hover:text-gold-300">
             Talk to our team →
           </a>
         </Reveal>
 
         <Reveal delay={100}>
-          <div className="glass-light divide-y divide-slate-200/80 rounded-2xl border border-slate-200/80">
-          {FAQS.map((f, i) => {
-            const isOpen = open === i;
-            return (
-              <div key={f.q}>
-                <h3 className="text-base">
-                  <button
-                    type="button"
-                    id={`faq-btn-${i}`}
-                    aria-expanded={isOpen}
-                    aria-controls={`faq-panel-${i}`}
-                    onClick={() => setOpen(isOpen ? null : i)}
-                    className={`flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-[15px] font-medium transition-colors sm:px-6 ${
-                      isOpen ? 'bg-brand-50/60 text-brand-700' : 'text-slate-900 hover:bg-brand-50/30 hover:text-brand-700'
-                    }`}
-                  >
-                    {f.q}
-                    <span
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-all duration-200 ${
-                        isOpen ? 'rotate-180 bg-brand-500 text-white shadow-sm' : 'bg-brand-50 text-brand-600'
+          <div className="glass-dark divide-y divide-white/10 overflow-hidden rounded-2xl">
+            {FAQS.map((f, i) => {
+              const isOpen = open === i;
+              return (
+                <div key={f.q}>
+                  <h3 className="text-base">
+                    <button
+                      type="button"
+                      id={`faq-btn-${i}`}
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-panel-${i}`}
+                      onClick={() => setOpen(isOpen ? null : i)}
+                      className={`flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-[15px] font-medium transition-colors sm:px-6 ${
+                        isOpen ? 'bg-brand-400/12 text-brand-300' : 'text-white hover:bg-white/5 hover:text-brand-300'
                       }`}
                     >
-                      <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                  </button>
-                </h3>
-                <div
-                  id={`faq-panel-${i}`}
-                  role="region"
-                  aria-labelledby={`faq-btn-${i}`}
-                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
-                  hidden={!isOpen}
-                >
-                  <div className="overflow-hidden">
-                    <p className="px-5 pb-5 text-sm leading-relaxed text-slate-600 sm:px-6">{f.a}</p>
+                      {f.q}
+                      <span
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-all duration-200 ${
+                          isOpen ? 'rotate-180 bg-brand-400 text-midnight shadow-sm' : 'bg-white/10 text-brand-300'
+                        }`}
+                      >
+                        <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </button>
+                  </h3>
+                  <div
+                    id={`faq-panel-${i}`}
+                    role="region"
+                    aria-labelledby={`faq-btn-${i}`}
+                    className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+                    hidden={!isOpen}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="px-5 pb-5 text-sm leading-relaxed text-brand-100/80 sm:px-6">{f.a}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
           </div>
         </Reveal>
       </div>

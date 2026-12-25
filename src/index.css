@@ -3,9 +3,9 @@
 @theme {
   --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
-  /* Abarca high-contrast midnight-emerald & vibrant telecom palette (Pathwave contrast rhythm) */
-  --color-midnight: #05160e;
-  --color-midnight-soft: #092216;
+  /* Abarca vibrant emerald-midnight & golden-hour palette */
+  --color-midnight: #04150d;
+  --color-midnight-soft: #082417;
   --color-brand-50: #eefaf3;
   --color-brand-100: #d3f4e2;
   --color-brand-200: #9ee8c0;
@@ -25,13 +25,13 @@
   --color-gold-500: #e5a922;
   --color-gold-600: #b7861a;
 
-  /* Crisp neutral surfaces & text */
-  --color-sage: #f2f7f4;
-  --color-slate-50: #f8fafc;
-  --color-slate-200: #e2e8f0;
-  --color-slate-500: #64748b;
-  --color-slate-600: #475569;
-  --color-slate-900: #0b1620;
+  /* Soft dark-theme neutral inks */
+  --color-sage: #072014;
+  --color-slate-50: #f1f8f4;
+  --color-slate-200: #c6ded0;
+  --color-slate-500: #86b39b;
+  --color-slate-600: #b8d8c7;
+  --color-slate-900: #f0faf4;
 
   --animate-fade-in: fade-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-float-slow: float-slow 5.5s ease-in-out infinite;
@@ -85,12 +85,13 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
   }
 
   body {
     font-family: var(--font-sans);
-    color: var(--color-slate-600);
-    background-color: #ffffff;
+    color: #c2dfd0;
+    background-color: var(--color-midnight);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -100,7 +101,7 @@
   h2,
   h3,
   h4 {
-    color: var(--color-slate-900);
+    color: #f4fcf7;
   }
 
   [id] {
@@ -140,28 +141,27 @@
 }
 
 @utility glass-dark {
-  background: linear-gradient(145deg, rgb(12 46 30 / 0.58), rgb(5 22 14 / 0.76));
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgb(255 255 255 / 0.16);
+  background: linear-gradient(145deg, rgb(14 62 39 / 0.56), rgb(4 21 13 / 0.76));
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgb(158 232 192 / 0.18);
   box-shadow:
     0 24px 54px -18px rgb(0 0 0 / 0.55),
-    inset 0 1px 0 rgb(255 255 255 / 0.2);
+    inset 0 1px 0 rgb(255 255 255 / 0.16);
 }
 
-@utility glass-light {
-  background: linear-gradient(145deg, rgb(255 255 255 / 0.92), rgb(246 252 248 / 0.82));
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-  border: 1px solid rgb(226 232 240 / 0.9);
+@utility glass-emerald {
+  background: linear-gradient(145deg, rgb(0 166 81 / 0.24), rgb(6 38 22 / 0.78));
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgb(0 208 104 / 0.32);
   box-shadow:
-    0 18px 42px -16px rgb(5 22 14 / 0.12),
-    0 1px 3px rgb(15 23 42 / 0.05),
-    inset 0 1px 0 rgb(255 255 255 / 0.96);
+    0 24px 56px -18px rgb(0 208 104 / 0.28),
+    inset 0 1px 0 rgb(255 255 255 / 0.22);
 }
 
 @utility text-gradient-vibrant {
-  background-image: linear-gradient(100deg, #4ade93 0%, #00d068 48%, #f5c451 100%);
+  background-image: linear-gradient(100deg, #5ef5a8 0%, #00d068 48%, #f5c451 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -169,13 +169,6 @@
 
 @utility text-gradient-gold {
   background-image: linear-gradient(105deg, #fff1be 0%, #f5c451 50%, #ffbe3b 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@utility text-gradient-emerald {
-  background-image: linear-gradient(105deg, #00622f 0%, #00a651 55%, #00c864 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -217,8 +210,8 @@
 .tilt-glare-light {
   background: radial-gradient(
     400px circle at var(--gx) var(--gy),
-    rgb(0 208 104 / 0.2),
-    rgb(245 196 81 / 0.12) 38%,
+    rgb(0 208 104 / 0.22),
+    rgb(245 196 81 / 0.14) 38%,
     transparent 65%
   );
 }
@@ -226,8 +219,8 @@
 .tilt-glare-dark {
   background: radial-gradient(
     420px circle at var(--gx) var(--gy),
-    rgb(0 208 104 / 0.28),
-    rgb(245 196 81 / 0.2) 38%,
+    rgb(0 208 104 / 0.3),
+    rgb(245 196 81 / 0.22) 38%,
     transparent 68%
   );
 }
